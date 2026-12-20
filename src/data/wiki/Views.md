@@ -29,6 +29,11 @@ The switcher only appears once a timeline has more than one view.
 
 The Spreadsheet view lists every element as a row, so you can edit many elements at once without opening each one in the right panel. Before 0.9.0 this was called the Table View.
 
+Click a cell to select it, and Shift + click another to select the range between them. Ctrl + click (Cmd + click on Mac) adds a single cell to the selection, from any row or column, or removes one that's already selected. With several cells selected:
+
+- **Delete** or **Backspace** clears them all, and copy, cut, and paste work on the whole selection.
+- **Apply to selected** in the right-click menu copies the value of the cell you clicked last into every other selected cell.
+
 ## Calendar
 
 The Calendar view shows dated elements on a month or a year calendar. Use **Month** and **Year** at the top to switch between them, the arrows to move between months or years, and **Today** to jump back to the current date. Navigation stays inside the timeline's own start and end points.

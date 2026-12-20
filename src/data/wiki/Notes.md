@@ -81,7 +81,7 @@ Any element can also be linked to a MediaWiki article, such as a Wikipedia page.
 
 Wiki integration must be enabled in the advanced project settings before wiki links can be added.
 
-To add a wiki link, select an element, switch to edit mode, and click **Wiki** below the element's properties. Paste the article URL and save. Add `#Section_Name` to the URL to show only that section of the article. In edit mode, the link appears in a **Wiki** box with the article title, its site, and buttons to edit the URL or remove it.
+To add a wiki link, select an element, switch to edit mode, and click **Wiki** below the element's properties. Paste the article URL and save. Add `#Section_Name` to the URL to show only that section of the article. If the element still has no name, or its default one such as **New Event**, it takes the article's title. In edit mode, the link appears in a **Wiki** box with the article title, its site, and buttons to edit the URL or remove it.
 
 "Part of a series" navigation boxes from Wikipedia collapse into a single line that you can expand, with each of their sections expandable on its own.
 

@@ -64,6 +64,14 @@ For timelines whose units are not years, set **Duration Unit** in the date setti
 
 On the canvas, a span's duration follows its date range and an era's follows its name. Spans and eras also gain a **Duration** row in the right panel. Hiding a span's date with **Hide Date** or **Hide Details** hides its duration too.
 
+## Time since
+
+**Show Time Since** in the timeline's appearance settings shows how long ago each event happened, counted from today, next to its date: for example `150 yrs ago`, or `in 2 yrs` for an event in the future. An event dated today shows **Today**. It uses the same units as durations, and events also gain a **Time Since** row in the right panel.
+
+## Pasting dates
+
+You can paste dates written out in words, the way Wikipedia writes them, into any date field: `3 August 1992`, `August 3, 1992`, or `August 1992`. Month names work in English and in the app's other interface languages, so `3 augustus 1992` works too. A year with an era marker, such as `44 BC` or `AD 1066`, is read as that year, following the **No Year Zero** setting. The pasted date is rewritten in the timeline's own format straight away. Anything that could mean more than one date is left as you pasted it rather than guessed.
+
 ## Dynamic dates
 
 A date field can hold a keyword instead of a fixed date. Keywords re-resolve to the present every time the timeline loads, so a span that runs to the present day keeps up on its own.
@@ -82,7 +90,7 @@ A timeline covers the period you give it, from a few days to billions of years. 
 
 - **Start Point** - the first year or date shown
 - **End Point** - the last year or date shown
-- **Timeline Length** - how much horizontal room that period gets, from `0.2x` to `5x`. Higher values spread elements out and reduce overlap on a crowded timeline. You can also adjust it directly on the canvas with Ctrl + Shift + scroll (Cmd + Shift + scroll on Mac).
+- **Timeline Length** - how much horizontal room that period gets, from `0.2x` to `5x`. Higher values spread elements out and reduce overlap on a crowded timeline. You can also adjust it directly on the canvas with Alt + scroll (Option + scroll on Mac), or with Ctrl + scroll and pinch when **Zoom Stretches Time** is on in app settings. See [[Interface]].
 
 Start and End accept the same formats as any other date field.
 

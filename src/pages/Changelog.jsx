@@ -7,6 +7,19 @@ function Changelog() {
   })
   const releases = [
     {
+      version: '0.9.0-alpha.2',
+      date: 'December 19, 2026',
+      changes: [
+        'Arrows connecting events, plus route legs on the map that can be bent into custom paths',
+        'Time Since setting that shows how long ago each event happened, counted from today',
+        'Spans that extend across gaps and merge into several spans, and multi-select editing in the spreadsheet',
+        'Pasting dates and coordinates in any unambiguous format, and wiki links that name untitled elements',
+        'Horizontal scaling moved to Alt+Scroll, with an option to make Ctrl+Scroll and pinch stretch time instead',
+        'Dutch and French translations, translation updates between releases, and a separate Intel Mac download',
+      ],
+      solid: true,
+    },
+    {
       version: '0.9.0-alpha.1',
       date: 'November 15, 2026',
       changes: [

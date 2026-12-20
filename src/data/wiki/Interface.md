@@ -16,7 +16,9 @@ The timeline menu (chevron next to the timeline title) gives access to settings,
 
 ## Timeline Canvas
 
-The main canvas is where you view and edit your timeline. Right-click an empty area to add an element at that point in time. Click an existing element to select it. Scroll to pan, Shift + scroll to pan vertically, and Ctrl + scroll to zoom. Ctrl + Shift + scroll (Cmd + Shift + scroll on Mac) stretches or compresses the timeline horizontally without resizing elements, the same as changing **Timeline Length** in timeline settings (see [[Dates]]).
+The main canvas is where you view and edit your timeline. Right-click an empty area to add an element at that point in time. Click an existing element to select it. Scroll to pan, Shift + scroll to pan vertically, and Ctrl + scroll to zoom. Alt + scroll (Option + scroll on Mac) stretches or compresses the timeline horizontally without resizing elements, the same as changing **Timeline Length** in timeline settings (see [[Dates]]).
+
+Zooming makes text smaller as you zoom out. To stretch time instead, turn on **Zoom Stretches Time** in app settings under **Hotkeys**. Ctrl + scroll (Cmd + scroll on Mac) and trackpad pinch then stretch the timeline, and Alt + scroll zooms.
 
 Right-click an event or span to convert it into the other type.
 
@@ -34,11 +36,11 @@ The right panel shows the properties of the selected element. It has two modes t
 
 **Overview mode** - Displays the element's name, date or date range, tags, group, parent spans, and note content. If a MediaWiki article is linked, it renders inline. Clicking a tag spotlights it; clicking a linked span navigates to it.
 
-**Edit mode** - Edit the element's name, date, parent, tags, group, and color. Optional properties such as coordinates, thumbnail, icon, font size, connections, line and border style, and hide date stay out of the way until they have a value. Add one with **+ Add property**, and remove it again with the × that appears when you hover it. Press Enter in a text field to move to the next one.
+**Edit mode** - Edit the element's name, date, parent, tags, group, and color. Optional properties such as coordinates, thumbnail, icon, font size, connected events, connected timelines, line and border style, and hide date stay out of the way until they have a value. Add one with **+ Add property**, and remove it again with the × that appears when you hover it. Press Enter in a text field to move to the next one.
 
 Below the properties, the **Note**, **Wiki**, and **Sources** buttons attach a note, a wiki article, or sources to the element. See [[Notes]].
 
-If the element has [connections](/wiki/Elements#connections), they appear in overview mode. Clicking one opens the linked timeline or element, and a **Back** button returns you to where you were.
+If the element has [connected timelines](/wiki/Elements#connected-timelines), they appear in overview mode. Clicking one opens the linked timeline or element, and a **Back** button returns you to where you were.
 
 While editing an event, drop an image anywhere on the panel to set it as the thumbnail.
 
@@ -46,4 +48,6 @@ The bottom bar has Previous / Next buttons to step through elements, and a Delet
 
 ## Language
 
-The interface language can be changed in app settings under **General**. Timelines is available in English and Brazilian Portuguese. Date and time formats are set per timeline and aren't affected by the language. To help translate Timelines, see the [translation guide](https://github.com/sreegjl/timelines/blob/main/CONTRIBUTING-i18n.md).
+The interface language can be changed in app settings under **General**. Timelines is available in English, Brazilian Portuguese, Dutch, and French. Date and time formats are set per timeline and aren't affected by the language.
+
+Translation fixes don't wait for a new release. The app downloads them once a day at startup, and **Check for Updates** next to **Translations** in the same settings section fetches them right away. To help translate Timelines, see the [translation guide](https://github.com/sreegjl/timelines/blob/main/CONTRIBUTING-i18n.md).

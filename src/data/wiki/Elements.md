@@ -4,7 +4,7 @@ Timelines are built from three element types: events, spans, and eras. Each is c
 
 Date fields accept years, calendar dates, and dynamic keywords that track the present. See [[Dates]] for the formats and how to write them.
 
-Elements are edited in the right panel. Common properties are always shown; optional ones such as coordinates, thumbnail, icon, font size, connections, line and border style, and visibility options appear once set, or when added with **+ Add property**. See [[Interface]].
+Elements are edited in the right panel. Common properties are always shown; optional ones such as coordinates, thumbnail, icon, font size, connected events, connected timelines, line and border style, and visibility options appear once set, or when added with **+ Add property**. See [[Interface]].
 
 ## Colors
 
@@ -16,11 +16,17 @@ An event uses its parent span's color unless you give it its own; click the reve
 
 Add **Font Size** to an event or span with **+ Add property** to give its label a custom size in pixels, from 6 to 32. Use the stepper buttons or type a number. Elements without one use the timeline's **Event Font Size** from the appearance settings. An event's card grows to fit larger text, while a span's text is capped by its size so it stays inside its lane.
 
-## Connections
+## Connected events
 
-Connections link an element to another timeline, or to a specific element in it. Add **Connections** with **+ Add property**, pick a timeline (or **This timeline**), then pick an element or leave it on **Whole timeline**. An element can have several connections.
+Connected events draw an arrow from one event to another on the canvas, for cause and effect or anything that leads to something else. Add **Connected Events** to an event with **+ Add property**, then search for the event to connect and pick it. An event can connect to several others.
 
-In overview mode, click a connection to jump to it. A **Back** button then takes you back to where you followed the link from. If a linked timeline is no longer in your library, the connection is marked as missing. In the web viewer, connections to other timelines are hidden.
+Each connection appears on both events. The arrow button beside it shows which way the arrow points, and clicking it reverses the arrow. Click the event's name to select it, or × to remove the connection. Only events can be connected this way, since spans are already linked by branches, extends, and merges.
+
+## Connected timelines
+
+Connected timelines link an element to another timeline, or to a specific element in it. Add **Connected Timelines** with **+ Add property**, pick a timeline (or **This timeline**), then pick an element or leave it on **Whole timeline**. An element can have several.
+
+In overview mode, click a connected timeline to jump to it. A **Back** button then takes you back to where you followed the link from. If a linked timeline is no longer in your library, the connection is marked as missing. In the web viewer, connections to other timelines are hidden.
 
 ## Converting
 
@@ -40,7 +46,8 @@ An event marks a single point in time. It appears as a labeled marker on the can
 - **Line style** - solid, dashed, dotted, or none
 - **Border style** - solid, dashed, dotted, or none
 - **Font size** - a custom label size in pixels
-- **Connections** - links to other timelines or elements
+- **Connected events** - arrows to other events
+- **Connected timelines** - links to other timelines or elements
 - **Map coordinates** - latitude and longitude, if [[Map-View|map view]] is enabled
 - **Notes** - an attached Markdown file
 - **Wiki** - a linked MediaWiki URL, displayed inline in the right panel (requires wiki integration to be enabled in timeline settings)
@@ -58,6 +65,7 @@ An event marks a single point in time. It appears as a labeled marker on the can
   "eventLineStyle": "dotted",
   "eventBorderStyle": "dotted",
   "fontSize": 14,
+  "connections": ["event-late-minoan-decline"],
   "groupId": "g-main",
   "noteFile": "thera-eruption.md"
 }
@@ -70,8 +78,8 @@ A span represents a named period with a start and end. Spans are the most flexib
 Spans support three types of relationships with other spans:
 
 - **Branch** (`parent`) - the span starts within another span's range and is rendered offset above or below it, showing a diverging thread. Multiple branches from the same parent alternate above and below.
-- **Extend** (`extendFrom`) - the span starts exactly where another span ends and is rendered on the same lane, creating a seamless continuation.
-- **Merge** (`mergeParent`) - a visual-only connection showing that this span converges into another at its end point. No lane change occurs.
+- **Extend** (`extendFrom`) - the span continues another span on the same lane. It can start exactly where the other ends, for a seamless continuation, or any time after, leaving a gap between them.
+- **Merge** (`mergeParents`) - a visual-only connection showing that this span converges into one or more spans at its end point. A span merging into several spans is moved between them so its connectors don't overlap; otherwise no lane change occurs. Files saved before 0.9.0-alpha.2 store a single target in `mergeParent`, which still works.
 
 All three relationships, along with an event's parent span, are what the `family:` filter follows. It isolates a span together with everything descending from it, and Shift-clicking a span on the canvas does the same thing. See [[Searching]].
 
@@ -85,10 +93,10 @@ All three relationships, along with an event's parent span, are what the `family
 - **Group** - which display group the span belongs to
 - **Branch from** - ID of the parent span to branch off
 - **Extend from** - ID of the span to continue from
-- **Merge into** - ID of the span to converge with at the end
+- **Merge into** - IDs of the spans to converge with at the end
 - **Visibility** - option to hide the name, date, or both from the canvas
 - **Font size** - a custom label size in pixels, capped by the span's size
-- **Connections** - links to other timelines or elements
+- **Connected timelines** - links to other timelines or elements
 - **Map coordinates** - latitude and longitude, if [[Map-View|map view]] is enabled
 - **Notes** - an attached Markdown file
 - **Wiki** - a linked MediaWiki URL, displayed inline in the right panel (requires wiki integration to be enabled in timeline settings)
@@ -125,7 +133,7 @@ When eras overlap in time, they are stacked automatically. Shorter eras are plac
 - **Size** - normal, thick, or extra thick
 - **Tags** - for filtering and color-coding
 - **Visibility** - option to hide the name, date, or both from the canvas
-- **Connections** - links to other timelines or elements
+- **Connected timelines** - links to other timelines or elements
 - **Map coordinates** - latitude and longitude, if [[Map-View|map view]] is enabled
 - **Notes** - an attached Markdown file
 - **Wiki** - a linked MediaWiki URL, displayed inline in the right panel (requires wiki integration to be enabled in timeline settings)

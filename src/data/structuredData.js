@@ -26,7 +26,7 @@ export const softwareApplication = {
   url: `${siteUrl}/`,
   downloadUrl: `${siteUrl}/download/`,
   // Keep in sync with the version shown on the Download page.
-  softwareVersion: '0.7.0-alpha.2',
+  softwareVersion: '0.9.0-alpha.2',
   image: `${siteUrl}/opengraph.png`,
   screenshot: [`${siteUrl}/timeline.webp`, `${siteUrl}/map.webp`],
   license: 'https://opensource.org/licenses/GPL-3.0',

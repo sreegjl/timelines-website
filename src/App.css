@@ -3989,6 +3989,10 @@ main:has(.home) {
   gap: 0.5rem;
 }
 
+.download-btn + .download-btn {
+  margin-top: 0.5rem;
+}
+
 .download-meta {
   display: block;
   margin-top: 1rem;

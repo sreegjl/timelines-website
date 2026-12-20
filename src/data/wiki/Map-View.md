@@ -8,7 +8,7 @@ On the map:
 - Each element appears as a marker, colored to match its own color, or its parent span's color for an event that belongs to one.
 - Right-click empty map area to create a new event, span, or era at that location, the same as right-clicking the canvas.
 - Selecting an element elsewhere (the sidebar list, search, a filter) flies the map to it.
-- Scroll to zoom and drag to pan. Hold Alt while scrolling to pan instead, or Ctrl/Cmd while scrolling to zoom.
+- Scroll to zoom and drag to pan. Hold Ctrl + Shift (Cmd + Shift on Mac) while scrolling to move the scrollbar date instead.
 
 ## Enabling Map View
 
@@ -16,7 +16,11 @@ Open the timeline menu (chevron next to the timeline title) and go to **Settings
 
 ## Setting Coordinates
 
-Edit any event, span, or era and add **Coordinates** with **+ Add property**. Either type a latitude and longitude, or click the pin button in the field: the canvas switches to the map, and clicking a spot fills in its coordinates. Press Escape or click the pin again to cancel. Elements without coordinates simply don't appear on the map. Use the `has:coords` filter to see which elements still need coordinates - see [[Searching]].
+Edit any event, span, or era and add **Coordinates** with **+ Add property**. Either type a latitude and longitude, or click the pin button in the field: the canvas switches to the map, and clicking a spot fills in its coordinates. Press Escape or click the pin again to cancel.
+
+You can also paste coordinates the way Wikipedia, Google Maps, and GPS tools copy them, such as `51°30′26″N 0°7′39″W`, `51.507°N 0.128°W`, or `51.507; -0.128`. A pasted pair fills both boxes, and a single value like `0°7′39″W` goes to the box its letter names.
+
+Elements without coordinates simply don't appear on the map. Use the `has:coords` filter to see which elements still need coordinates - see [[Searching]].
 
 ## Globe
 
@@ -37,7 +41,9 @@ Routes draw lines between located elements in date order, which suits journeys, 
 - **By parent span** - one route through each span's events
 - **By lineage** - follows extends, branches, and merges between spans, see [[Elements]]
 
-Arrows along each route show which way it goes. Routes only connect markers that are currently visible, so filters and the scrollbar date shape them too.
+Arrows along each route show which way it goes.
+
+Each leg of a route, between two stops, can follow its own path instead of a straight line. Click a leg to select it, then drag the small dots along it to bend it. Each drag adds a point you can move later, and double-clicking a point removes it. **Straighten** resets the leg, and **Done** closes the editor. Routes only connect markers that are currently visible, so filters and the scrollbar date shape them too.
 
 ## Map Settings
 

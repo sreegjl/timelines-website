@@ -2,7 +2,7 @@
 
 ## Download
 
-The latest release is available on the [Releases page](https://github.com/sreegjl/timelines/releases). Download the installer for your platform and run it.
+The latest release is available on the [download page](/download/) and the [Releases page](https://github.com/sreegjl/timelines/releases). Download the installer for your platform and run it. On macOS, pick **Apple Silicon** for Macs with an M1 chip or later, or **Intel** for older Macs. On the Releases page these are the files ending in `macOS-arm64.dmg` and `macOS-x64.dmg`.
 
 Timelines is currently in early alpha. Expect rough edges.
 
