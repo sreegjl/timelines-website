@@ -17,7 +17,7 @@ function Changelog() {
         'Horizontal scaling moved to Alt+Scroll, with an option to make Ctrl+Scroll and pinch stretch time instead',
         'Dutch and French translations, translation updates between releases, and a separate Intel Mac download',
       ],
-      solid: true,
+      solid: false,
     },
     {
       version: '0.9.0-alpha.1',
