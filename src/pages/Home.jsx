@@ -1,10 +1,61 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getThemeById } from '../data/themes'
 import usePageMeta from '../hooks/usePageMeta'
 import { softwareApplication } from '../data/structuredData'
 import { faq, faqLd } from '../data/faq'
 import GplV3Logo from '../components/GplV3Logo'
+import { HeroCanvas, HeroSidebarList } from '../components/HeroDemo'
+import MapDemo from '../components/MapDemo'
+import CalendarDemo from '../components/CalendarDemo'
+
+function ViewsCarousel({ children }) {
+  const trackRef = useRef(null)
+  const [page, setPage] = useState({ index: 0, count: 1 })
+
+  // a page is however many cards fit, so the arrows disable correctly whether two cards show or one
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return undefined
+    const update = () => {
+      const card = track.firstElementChild
+      if (!card) return
+      const step = card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0)
+      const perView = Math.max(1, Math.round((track.clientWidth + 1) / step))
+      const count = Math.max(1, track.children.length - perView + 1)
+      setPage({ index: Math.min(count - 1, Math.round(track.scrollLeft / step)), count })
+    }
+    update()
+    track.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      track.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+
+  const goTo = (index) => {
+    const track = trackRef.current
+    const card = track?.children[index]
+    if (card) track.scrollTo({ left: card.offsetLeft - track.firstElementChild.offsetLeft })
+  }
+
+  return (
+    <div className="views-carousel">
+      <div className="views-grid" ref={trackRef}>
+        {children}
+      </div>
+      <div className="views-carousel-nav">
+        <button type="button" className="views-carousel-btn" aria-label="Previous view" disabled={page.index === 0} onClick={() => goTo(page.index - 1)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+        </button>
+        <button type="button" className="views-carousel-btn" aria-label="Next view" disabled={page.index >= page.count - 1} onClick={() => goTo(page.index + 1)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+        </button>
+      </div>
+    </div>
+  )
+}
 
 function Home({ activeThemeId, onThemeSelect }) {
   usePageMeta({ jsonLd: [softwareApplication, faqLd] })
@@ -59,10 +110,25 @@ function Home({ activeThemeId, onThemeSelect }) {
           <img className="hero-demo-img" src={`${import.meta.env.BASE_URL}timeline.webp`} alt="Timelines app screenshot" />
           <div className="hero-timeline">
             <div className="hero-titlebar">
-              <div className="hero-titlebar-dots">
-                <span></span><span></span><span></span>
+              <div className="hero-titlebar-brand">
+                <svg className="hero-titlebar-logo" viewBox="0 0 67 25" aria-hidden="true"><rect y="8.89844" width="28.2656" height="6.80469" /><rect x="35.0703" width="31.9297" height="7.32812" /><rect x="35.0703" y="16.75" width="31.9297" height="7.32812" /><path d="M28.2656 5C28.2656 2.23858 30.5042 0 33.2656 0H35.0703V24.0781H33.2656C30.5042 24.0781 28.2656 21.8395 28.2656 19.0781V5Z" /></svg>
+                <span className="hero-titlebar-title">Ancient Greece</span>
               </div>
-              <span className="hero-titlebar-title">Ancient Greece — Timelines</span>
+              <div className="hero-titlebar-views">
+                <span className="hero-titlebar-view active"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 8h7" /><path d="M8 12h6" /><path d="M11 16h5" /></svg><span>Timeline</span></span>
+                <span className="hero-titlebar-view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /><path d="M15 5.764v15" /><path d="M9 3.236v15" /></svg></span>
+                <span className="hero-titlebar-view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18" /></svg></span>
+                <span className="hero-titlebar-view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></svg></span>
+              </div>
+              <div className="hero-titlebar-controls">
+                <span className="hero-titlebar-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /></svg></span>
+                <span className="hero-titlebar-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M15 3v18" /></svg></span>
+                <span className="hero-titlebar-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 9.9-1" /></svg></span>
+                <span className="hero-titlebar-separator"></span>
+                <span className="hero-titlebar-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg></span>
+                <span className="hero-titlebar-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /></svg></span>
+                <span className="hero-titlebar-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></span>
+              </div>
             </div>
             <div className="hero-timeline-body">
               <div className="hero-actionbar">
@@ -74,360 +140,128 @@ function Home({ activeThemeId, onThemeSelect }) {
                 </button>
                 <div className="hero-actionbar-divider"></div>
                 <button className="hero-actionbar-btn">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 8v8" /><path d="M8 12h8" /></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20" /><path d="M6 12h12" /><path d="M9 19h6" /></svg>
                 </button>
                 <button className="hero-actionbar-btn">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11" /></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></svg>
                 </button>
               </div>
               <div className="hero-sidebar">
-                <div className="hero-sidebar-file">
-                  <div className="hero-sidebar-file-info">
-                    <span className="hero-sidebar-file-name">ancient-greece.timeline <svg className="hero-sidebar-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span>
-                    <span className="hero-sidebar-file-meta">Ancient Greece</span>
+                <div className="hs-header">
+                  <span className="hs-title">ancient-greece.timeline</span>
+                  <svg className="hs-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                  <span className="hs-toggle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /></svg></span>
+                </div>
+                <div className="hs-info">Ancient Greece</div>
+                <div className="hs-controls">
+                  <div className="hs-tabs">
+                    <span className="hs-tab is-active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h.01" /><path d="M3 12h.01" /><path d="M3 19h.01" /><path d="M8 5h13" /><path d="M8 12h13" /><path d="M8 19h13" /></svg></span>
+                    <span className="hs-tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /><circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></svg></span>
+                    <span className="hs-tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg></span>
                   </div>
+                  <span className="hs-new">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+                    <span>New</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                  </span>
                 </div>
-                <div className="hero-sidebar-toolbar">
-                  <div className="hero-sidebar-toolbar-icons">
-                    <span className="hero-sidebar-toolbar-btn">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></svg>
-                    </span>
-                    <span className="hero-sidebar-toolbar-btn">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" /><line x1="7" y1="7" x2="7.01" y2="7" /></svg>
-                    </span>
-                    <span className="hero-sidebar-toolbar-btn">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" /></svg>
-                    </span>
+                <div className="hs-search-and-sort">
+                  <div className="hs-search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+                    <span>Search spans, events, eras...</span>
                   </div>
-                  <span className="hero-sidebar-new-btn">+ New</span>
+                  <span className="hs-sort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 16-4 4-4-4" /><path d="M17 20V4" /><path d="m3 8 4-4 4 4" /><path d="M7 4v16" /></svg></span>
                 </div>
-                <div className="hero-sidebar-search">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
-                  <span>Search spans, events, eras...</span>
-                  <svg className="hero-sidebar-search-sort" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h10M11 9h7M11 13h4M3 17l3 3 3-3M6 18V4" /></svg>
+                <div className="hs-tag-strip">
+                  <span className="hs-pill is-active"><span className="hs-pill-dot" />All</span>
+                  <span className="hs-pill"><span className="hs-pill-dot" style={{ background: '#7898b7' }} />politics</span>
+                  <span className="hs-pill"><span className="hs-pill-dot" style={{ background: '#ac6969' }} />war</span>
+                  <span className="hs-pill"><span className="hs-pill-dot" style={{ background: '#8aa37a' }} />culture</span>
                 </div>
-                <div className="hero-sidebar-filters">
-                  <span className="hero-sidebar-filter active">All</span>
-                  <span className="hero-sidebar-filter">politics</span>
-                  <span className="hero-sidebar-filter">war</span>
-                  <span className="hero-sidebar-filter">culture</span>
-                </div>
-                <div className="hero-sidebar-scroll">
-                <div className="hero-sidebar-group">
-                  <div className="hero-sidebar-group-head" style={{ color: '#a86d4f' }}>
-                    <svg className="hero-sidebar-group-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-                    <span className="hero-sidebar-group-name">Archaic</span>
-                    <span className="hero-sidebar-group-count">9</span>
-                  </div>
-                  <div className="hero-sidebar-item"><span className="sidebar-dot" style={{ background: '#7898b7' }}></span><span className="sidebar-item-name">Athens</span><span className="sidebar-item-year">1068–146 BCE</span></div>
-                  <div className="hero-sidebar-item"><span className="sidebar-dot" style={{ background: '#d28f51' }}></span><span className="sidebar-item-name">Corinth</span><span className="sidebar-item-year">900–146 BCE</span></div>
-                  <div className="hero-sidebar-item"><span className="sidebar-dot" style={{ background: '#ac6969' }}></span><span className="sidebar-item-name">Sparta</span><span className="sidebar-item-year">900–146 BCE</span></div>
-                  <div className="hero-sidebar-item"><span className="sidebar-dot" style={{ background: '#6d7d97' }}></span><span className="sidebar-item-name">Macedon</span><span className="sidebar-item-year">808–146 BCE</span></div>
-                  <div className="hero-sidebar-item"><span className="sidebar-indicator"></span><span className="sidebar-item-name">First Olympic Games</span><span className="sidebar-item-year">776 BCE</span></div>
-                  <div className="hero-sidebar-item"><span className="sidebar-indicator" style={{ background: '#8f7ea5' }}></span><span className="sidebar-item-name">Megara</span><span className="sidebar-item-year">745–146 BCE</span></div>
-                  <div className="hero-sidebar-item"><span className="sidebar-indicator" style={{ background: '#ac6969' }}></span><span className="sidebar-item-name">Lycurgus&apos; Reforms</span><span className="sidebar-item-year">700 BCE</span></div>
-                  <div className="hero-sidebar-item"><span className="sidebar-indicator" style={{ background: '#7898b7' }}></span><span className="sidebar-item-name">Draco&apos;s Legislation</span><span className="sidebar-item-year">621 BCE</span></div>
-                  <div className="hero-sidebar-item active"><span className="sidebar-indicator"></span><span className="sidebar-item-name">Battle of Marathon</span><span className="sidebar-item-year">490 BCE</span></div>
-                </div>
-                <div className="hero-sidebar-group">
-                  <div className="hero-sidebar-group-head" style={{ color: '#a08850' }}>
-                    <svg className="hero-sidebar-group-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-                    <span className="hero-sidebar-group-name">Classical</span>
-                    <span className="hero-sidebar-group-count">2</span>
-                  </div>
-                  <div className="hero-sidebar-item"><span className="sidebar-indicator"></span><span className="sidebar-item-name">Peloponnesian War</span><span className="sidebar-item-year">431 BCE</span></div>
-                  <div className="hero-sidebar-item"><span className="sidebar-indicator"></span><span className="sidebar-item-name">Alexander&apos;s Campaign</span><span className="sidebar-item-year">334 BCE</span></div>
-                </div>
-                <div className="hero-sidebar-group">
-                  <div className="hero-sidebar-group-head" style={{ color: '#8f7260' }}>
-                    <svg className="hero-sidebar-group-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-                    <span className="hero-sidebar-group-name">Hellenistic</span>
-                    <span className="hero-sidebar-group-count">2</span>
-                  </div>
-                  <div className="hero-sidebar-item"><span className="sidebar-indicator"></span><span className="sidebar-item-name">Death of Alexander</span><span className="sidebar-item-year">323 BCE</span></div>
-                  <div className="hero-sidebar-item"><span className="sidebar-indicator"></span><span className="sidebar-item-name">Fall of Corinth</span><span className="sidebar-item-year">146 BCE</span></div>
-                </div>
+                <div className="hs-content">
+                  <HeroSidebarList />
                 </div>
               </div>
               <div className="hero-timeline-inner">
-            {/* Events — scale: 0%=800 BCE, 100%=100 BCE (700yr range) */}
-            <div className="hero-event hero-event-lane-1" style={{ left: '3%' }}>
-              <div className="hero-event-card">
-                <div className="event-text-content">
-                  <div className="event-title">First Olympic Games</div>
-                  <div className="event-date">
-                    <span className="event-year">776 BCE</span>
-                    <span className="pinned-tag">Sport</span>
-                  </div>
-                </div>
-              </div>
-              <div className="hero-event-connector"></div>
-              <div className="hero-event-dot"></div>
-            </div>
-            <div className="hero-event hero-event-lane-0 hero-event-to-sparta" style={{ left: '14%' }}>
-              <div className="hero-event-card">
-                <div className="event-text-content">
-                  <div className="event-title">Lycurgus&apos; Reforms</div>
-                  <div className="event-date">
-                    <span className="event-year">700 BCE</span>
-                    <span className="pinned-tag">Sparta</span>
-                  </div>
-                </div>
-              </div>
-              <div className="hero-event-connector"></div>
-              <div className="hero-event-dot"></div>
-            </div>
-            <div className="hero-event hero-event-lane-1 hero-event-to-athens" style={{ left: '26%' }}>
-              <div className="hero-event-card">
-                <div className="event-text-content">
-                  <div className="event-title">Draco&apos;s Legislation</div>
-                  <div className="event-date">
-                    <span className="event-year">621 BCE</span>
-                    <span className="pinned-tag">Law</span>
-                  </div>
-                </div>
-              </div>
-              <div className="hero-event-connector"></div>
-              <div className="hero-event-dot"></div>
-            </div>
-            <div className="hero-event hero-event-lane-0 hero-event-selected" style={{ left: '44%' }}>
-              <div className="hero-event-card">
-                <div className="event-text-content">
-                  <div className="event-title">Battle of Marathon</div>
-                  <div className="event-date">
-                    <span className="event-year">490 BCE</span>
-                    <span className="pinned-tag">War</span>
-                  </div>
-                </div>
-              </div>
-              <div className="hero-event-connector"></div>
-              <div className="hero-event-dot"></div>
-            </div>
-            <div className="hero-event hero-event-lane-1" style={{ left: '53%' }}>
-              <div className="hero-event-card">
-                <div className="event-text-content">
-                  <div className="event-title">Peloponnesian War</div>
-                  <div className="event-date">
-                    <span className="event-year">431 BCE</span>
-                    <span className="pinned-tag">War</span>
-                  </div>
-                </div>
-              </div>
-              <div className="hero-event-connector"></div>
-              <div className="hero-event-dot"></div>
-            </div>
-            <div className="hero-event hero-event-lane-0" style={{ left: '67%' }}>
-              <div className="hero-event-card">
-                <div className="event-text-content">
-                  <div className="event-title">Alexander&apos;s Campaign</div>
-                  <div className="event-date">
-                    <span className="event-year">334 BCE</span>
-                    <span className="pinned-tag">Macedon</span>
-                  </div>
-                </div>
-              </div>
-              <div className="hero-event-connector"></div>
-              <div className="hero-event-dot"></div>
-            </div>
-            <div className="hero-event hero-event-lane-1" style={{ left: '78%' }}>
-              <div className="hero-event-card">
-                <div className="event-text-content">
-                  <div className="event-title">Death of Alexander</div>
-                  <div className="event-date">
-                    <span className="event-year">323 BCE</span>
-                    <span className="pinned-tag">Succession</span>
-                  </div>
-                </div>
-              </div>
-              <div className="hero-event-connector"></div>
-              <div className="hero-event-dot"></div>
-            </div>
-            <div className="hero-event hero-event-lane-0" style={{ left: '93%' }}>
-              <div className="hero-event-card">
-                <div className="event-text-content">
-                  <div className="event-title">Fall of Corinth</div>
-                  <div className="event-date">
-                    <span className="event-year">146 BCE</span>
-                    <span className="pinned-tag">Rome</span>
-                  </div>
-                </div>
-              </div>
-              <div className="hero-event-connector"></div>
-              <div className="hero-event-dot"></div>
-            </div>
-
-            {/* Spans — same scale */}
-            <div className="hero-span hero-span-athens" style={{ left: '0%', width: '93%' }}>
-              <span className="span-title">Athens</span>
-              <span className="span-years">1068 – 146 BCE</span>
-            </div>
-            <div className="hero-span hero-span-corinth" style={{ left: '0%', width: '93%' }}>
-              <span className="span-title">Corinth</span>
-              <span className="span-years">900 – 146 BCE</span>
-            </div>
-            <div className="hero-branch-connector" style={{ left: '8%' }}></div>
-            <div className="hero-span hero-span-megara" style={{ left: '8%', width: '85%' }}>
-              <span className="span-title">Megara</span>
-              <span className="span-years">745 – 146 BCE</span>
-            </div>
-            <div className="hero-span hero-span-sparta" style={{ left: '0%', width: '93%' }}>
-              <span className="span-title">Sparta</span>
-              <span className="span-years">900 – 146 BCE</span>
-            </div>
-            <div className="hero-span hero-span-macedon" style={{ left: '0%', width: '67%' }}>
-              <span className="span-title">Macedon</span>
-              <span className="span-years">808 – 334 BCE</span>
-            </div>
-
-            {/* Grid lines — every 100 years from 800 to 100 BCE */}
-            <div className="hero-gridline" style={{ left: '0%' }}></div>
-            <div className="hero-gridline hero-gridline-minor" style={{ left: '14%' }}></div>
-            <div className="hero-gridline" style={{ left: '29%' }}></div>
-            <div className="hero-gridline hero-gridline-minor" style={{ left: '43%' }}></div>
-            <div className="hero-gridline" style={{ left: '57%' }}></div>
-            <div className="hero-gridline hero-gridline-minor" style={{ left: '71%' }}></div>
-            <div className="hero-gridline" style={{ left: '86%' }}></div>
-            <div className="hero-gridline hero-gridline-minor" style={{ left: '100%' }}></div>
-
-            {/* Axis — 0%=800, 29%=600, 57%=400, 86%=200 */}
-            <div className="hero-axis">
-              <div className="hero-axis-line"></div>
-              <span className="hero-tick" style={{ left: '0%' }}>800 BCE</span>
-              <span className="hero-tick" style={{ left: '29%' }}>600 BCE</span>
-              <span className="hero-tick" style={{ left: '57%' }}>400 BCE</span>
-              <span className="hero-tick" style={{ left: '86%' }}>200 BCE</span>
-            </div>
-
-            {/* Eras — Archaic ~800-480, Classical 480-323, Hellenistic 323-100 */}
-            <div className="hero-era hero-era-archaic" style={{ left: '0%', width: '46%' }}>Archaic</div>
-            <div className="hero-era hero-era-classical" style={{ left: '46%', width: '22%' }}>Classical</div>
-            <div className="hero-era hero-era-hellenistic" style={{ left: '68%', width: '32%' }}>Hellenistic</div>
+                <HeroCanvas />
               </div>
               <div className="hero-panel">
-                <div className="notes-panel-head">
-                  <span>Event</span>
-                  <div className="notes-panel-actions">
-                    <span className="notes-action-button">
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 20h8" />
-                        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
-                      </svg>
-                    </span>
-                    <span className="notes-action-button">
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <polyline points="15 3 21 3 21 9" />
-                        <polyline points="9 21 3 21 3 15" />
-                        <line x1="21" y1="3" x2="14" y2="10" />
-                        <line x1="3" y1="21" x2="10" y2="14" />
-                      </svg>
-                    </span>
+                <div className="hrp-header">
+                  <span className="hrp-type">Event</span>
+                  <div className="hrp-actions">
+                    <span className="hrp-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></svg></span>
+                    <span className="hrp-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6" /><path d="m21 3-7 7" /><path d="m3 21 7-7" /><path d="M9 21H3v-6" /></svg></span>
                   </div>
                 </div>
-                <div className="hero-panel-body">
-                  <div className="notes-props">
-                    <div className="notes-prop">
-                      <span className="notes-prop-key">name</span>
-                      <span className="notes-prop-dots"></span>
-                      <span className="notes-prop-value strong">Battle of Marathon</span>
+                <div className="hrp-content">
+                  <div className="hrp-view">
+                    <div className="hrp-group hrp-group-title"><label>name</label><div className="hrp-sep" /><p>Battle of Marathon</p></div>
+                    <div className="hrp-group"><label>date</label><div className="hrp-sep" /><p>490 BCE</p></div>
+                    <div className="hrp-group"><label>parent</label><div className="hrp-sep" /><span className="hrp-link">Athens</span></div>
+                    <div className="hrp-group hrp-group-chips">
+                      <label>tags</label><div className="hrp-sep" />
+                      <span className="hrp-chip"><span className="hs-pill-dot" style={{ background: '#ac6969' }} />war</span>
                     </div>
-                    <div className="notes-prop">
-                      <span className="notes-prop-key">date</span>
-                      <span className="notes-prop-dots"></span>
-                      <span className="notes-prop-value mono">490 BCE</span>
+
+                    <div className="hrp-divider" />
+                    <div className="hrp-section-head">
+                      <span className="hrp-section-label">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" /><path d="M16 13H8" /><path d="M16 17H8" /><path d="M10 9H8" /></svg>
+                        Note
+                      </span>
+                      <span className="hrp-section-right">
+                        <span className="hrp-meta">312 words</span>
+                        <svg className="hrp-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                      </span>
                     </div>
-                    <div className="notes-prop">
-                      <span className="notes-prop-key">parent</span>
-                      <span className="notes-prop-dots"></span>
-                      <span className="notes-prop-value link">Athens</span>
-                    </div>
-                  </div>
-                  <div className="notes-article">
-                    <div className="notes-article-head">
-                      <svg className="notes-article-icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
-                        <path d="M14 3v6h6" />
-                      </svg>
-                      <span>Note</span>
-                      <span className="notes-article-meta">markdown · 312 words</span>
-                    </div>
-                    <div className="notes-article-body">
+                    <div className="hrp-note">
                       <p>
                         The <strong>Battle of Marathon</strong> took place in 490 BC during the first <a href="#">Persian invasion of Greece</a>. It was fought between the citizens of <a href="#">Athens</a>, aided by <a href="#">Plataea</a>, and a Persian force commanded by Datis and Artaphernes.
                       </p>
-                      <img className="hero-panel-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Les_H%C3%A9ros_de_Marathon_Georges_Rochegrosse_1859.jpg/500px-Les_H%C3%A9ros_de_Marathon_Georges_Rochegrosse_1859.jpg" alt="The Heroes of Marathon" />
-                      <h4 className="hero-panel-heading">Background</h4>
+                      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Les_H%C3%A9ros_de_Marathon_Georges_Rochegrosse_1859.jpg/500px-Les_H%C3%A9ros_de_Marathon_Georges_Rochegrosse_1859.jpg" alt="The Heroes of Marathon" />
+                      <h3>Background</h3>
                       <p>
                         The first Persian invasion was a response to Athenian support for the <a href="#">Ionian Revolt</a>. Darius I sent a naval expedition across the Aegean, sacking <em>Naxos</em> and <em>Eretria</em> before landing at Marathon.
                       </p>
-                      <h4 className="hero-panel-heading">The Battle</h4>
+                      <h3>The Battle</h3>
                       <p>
                         The Athenian general <strong>Miltiades</strong> led roughly 10,000 hoplites against a larger Persian force. The Greek wings enveloped the Persian center in a double-envelopment. Herodotus records 6,400 Persian casualties against just 192 Athenian dead.
                       </p>
-                      <blockquote className="hero-panel-quote">
-                        &ldquo;The Athenians at Marathon, fighting for the freedom of Greece, overthrew the might of the barbarians.&rdquo;
+                      <blockquote>
+                        <p>&ldquo;The Athenians at Marathon, fighting for the freedom of Greece, overthrew the might of the barbarians.&rdquo;</p>
                       </blockquote>
-                      <h4 className="hero-panel-heading">Aftermath</h4>
+                      <h3>Aftermath</h3>
                       <p>
                         The victory proved that Persian forces could be defeated, emboldening the Greek city-states for the <a href="#">second Persian invasion</a> a decade later. The legendary run of <a href="#">Pheidippides</a> from the battlefield to Athens gave rise to the modern marathon race.
                       </p>
                     </div>
-                  </div>
 
-                  <div className="hero-panel-sources">
-                    <div className="hero-panel-sources-head">
-                      <div className="hero-panel-sources-label">
-                        <svg className="hero-panel-sources-icon" viewBox="0 0 24 24" aria-hidden="true">
-                          <path d="M10 13a5 5 0 0 1 0-7l1.5-1.5a5 5 0 0 1 7 7L17 13" />
-                          <path d="M14 11a5 5 0 0 1 0 7L12.5 19.5a5 5 0 0 1-7-7L7 11" />
-                        </svg>
-                        <span>Sources</span>
-                      </div>
-                      <div className="hero-panel-sources-meta">
-                        <span>3</span>
-                        <svg className="hero-panel-sources-chevron" viewBox="0 0 24 24" aria-hidden="true">
-                          <path d="m7 10 5 5 5-5" />
-                        </svg>
-                      </div>
+                    <div className="hrp-divider" />
+                    <div className="hrp-section-head">
+                      <span className="hrp-section-label">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg>
+                        Sources
+                      </span>
+                      <span className="hrp-section-right">
+                        <span className="hrp-meta">3</span>
+                        <svg className="hrp-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                      </span>
                     </div>
-                    <div className="hero-panel-source-list">
-                      <div className="hero-panel-source-row">
-                        <div className="hero-panel-source-type">T</div>
-                        <div className="hero-panel-source-copy">
-                          <div className="hero-panel-source-title">Histories, Book VI</div>
-                          <div className="hero-panel-source-subtitle">Herodotus</div>
-                        </div>
-                      </div>
-                      <div className="hero-panel-source-row">
-                        <div className="hero-panel-source-type">T</div>
-                        <div className="hero-panel-source-copy">
-                          <div className="hero-panel-source-title">Life of Aristides</div>
-                          <div className="hero-panel-source-subtitle">Plutarch</div>
-                        </div>
-                        <svg className="hero-panel-source-link" viewBox="0 0 24 24" aria-hidden="true">
-                          <path d="M14 5h5v5" /><path d="M10 14 19 5" /><path d="M19 14v5h-14v-14h5" />
-                        </svg>
-                      </div>
-                      <div className="hero-panel-source-row">
-                        <div className="hero-panel-source-type">T</div>
-                        <div className="hero-panel-source-copy">
-                          <div className="hero-panel-source-title">Description of Greece</div>
-                          <div className="hero-panel-source-subtitle">Pausanias</div>
-                        </div>
-                      </div>
+                    <div className="hrp-sources">
+                      <div className="hrp-source"><div className="hrp-source-avatar">H</div><div className="hrp-source-info"><div className="hrp-source-title">Histories, Book VI</div><div className="hrp-source-host">Herodotus</div></div></div>
+                      <div className="hrp-source"><div className="hrp-source-avatar">L</div><div className="hrp-source-info"><div className="hrp-source-title">Life of Aristides</div><div className="hrp-source-host">Plutarch</div></div><span className="hrp-source-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg></span></div>
+                      <div className="hrp-source"><div className="hrp-source-avatar">D</div><div className="hrp-source-info"><div className="hrp-source-title">Description of Greece</div><div className="hrp-source-host">Pausanias</div></div></div>
                     </div>
                   </div>
                 </div>
               </div>
               <div className="hero-scrollbar">
+                <span className="hero-scrollbar-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg></span>
+                <span className="hero-scrollbar-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path d="M16 17v4" /><path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" /></svg></span>
                 <div className="hero-scrollbar-track">
-                  <div className="hero-scrollbar-play">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21" /></svg>
-                  </div>
-                  <div className="hero-scrollbar-rail">
-                    <div className="hero-scrollbar-thumb"></div>
-                  </div>
-                  <div className="hero-scrollbar-year">500 BCE</div>
+                  <div className="hero-scrollbar-thumb"></div>
                 </div>
+                <div className="hero-scrollbar-year">500 BCE</div>
               </div>
             </div>
           </div>
@@ -809,40 +643,14 @@ function Home({ activeThemeId, onThemeSelect }) {
           <span className="views-eyebrow">Multiple Views</span>
           <h2>More than a timeline.</h2>
           <p className="views-intro">
-            Access the same timeline data through multiple interfaces, with map and spreadsheet views available now
+            Access the same timeline data through multiple interfaces, with map, spreadsheet, and calendar views available now
             and additional views to follow.
           </p>
         </div>
 
-        <div className="views-grid">
+        <ViewsCarousel>
           <div className="views-card">
-            <div className="views-demo views-demo-map" aria-hidden="true">
-              <div className="views-demo-canvas">
-                <div className="views-map-scene">
-                  <img
-                    className="views-map-image"
-                    src={`${import.meta.env.BASE_URL}map.webp`}
-                    alt=""
-                  />
-                  <div className="views-map-pin">
-                    <div className="views-map-event">
-                      <div className="event-text-content">
-                        <div className="views-map-event-head">
-                          <div className="views-map-event-kind">Event</div>
-                          <span className="event-year">490 BCE</span>
-                        </div>
-                        <div className="event-title">Battle of Marathon</div>
-                        <div className="event-date">
-                          <span className="pinned-tag">Athens</span>
-                          <span className="pinned-tag">War</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="views-map-marker"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <MapDemo />
             <div className="views-card-body">
               <h3>Map View</h3>
               <p>
@@ -864,7 +672,18 @@ function Home({ activeThemeId, onThemeSelect }) {
               </p>
             </div>
           </div>
-        </div>
+
+          <div className="views-card">
+            <CalendarDemo />
+            <div className="views-card-body">
+              <h3>Calendar View</h3>
+              <p>
+                Lay dated timelines out by month or by year, with events as chips on their day and spans stretching
+                across the weeks they cover.
+              </p>
+            </div>
+          </div>
+        </ViewsCarousel>
       </section>
 
       <section className="marketplace scroll-reveal" id="marketplace">
