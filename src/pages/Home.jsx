@@ -792,7 +792,7 @@ function Home({ activeThemeId, onThemeSelect }) {
           <div className="open-source-text">
             <span className="open-source-label">Open Source, Forever</span>
             <h2>Built in the open.</h2>
-            <p>Timelines is GPL-3.0 licensed and free for everyone: no paid tier, no accounts, no ads. Donations help support ongoing development.</p>
+            <p>Timelines is GPL-3.0 licensed and free for everyone: no paid tier, no accounts, no ads. Donations and shop purchases help support ongoing development.</p>
             <div className="open-source-buttons">
               <a href="https://ko-fi.com/sreegjl" className="btn btn-primary btn-donate-cta" target="_blank" rel="noopener noreferrer">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
