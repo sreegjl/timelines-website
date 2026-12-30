@@ -1,50 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
-import { useParams, Link, useNavigate } from 'react-router-dom'
+import { useParams, Link, useLocation, useNavigate } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import usePageMeta from '../hooks/usePageMeta'
+import WikiSearch from '../components/WikiSearch'
+import { headingId, pages, slugLabel, wikiPath } from '../data/wikiPages'
 import { wikiIndexLd, wikiArticleLd } from '../data/structuredData'
 import wikiDates from 'virtual:wiki-dates'
 
-const headingId = (text) =>
-  text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
-
-// Pull the h2s out of a page so the sidebar can list them. Fenced code blocks
-// are skipped so a commented-out "## foo" inside a snippet never shows up.
-function extractHeadings(markdown) {
-  const headings = []
-  let inFence = false
-  for (const line of markdown.split('\n')) {
-    if (/^\s*```/.test(line)) {
-      inFence = !inFence
-      continue
-    }
-    if (inFence) continue
-    const match = /^##\s+(.+?)\s*$/.exec(line)
-    if (!match) continue
-    const text = match[1]
-      .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, slug, alias) => alias ?? slug)
-      .replace(/[*_`]/g, '')
-    headings.push({ id: headingId(text), text })
-  }
-  return headings
-}
-
-// The rendered h2 gets its id from the same text the TOC slugified, so the
-// anchors always line up.
+// Rendered headings get their id from the same text the sidebar and search
+// slugified, so the anchors always line up.
 const nodeText = (node) => {
   if (typeof node === 'string' || typeof node === 'number') return String(node)
   if (Array.isArray(node)) return node.map(nodeText).join('')
   if (node && typeof node === 'object' && node.props) return nodeText(node.props.children)
   return ''
 }
-
-const pages = Object.entries(
-  import.meta.glob('../data/wiki/*.md', { eager: true, query: '?raw', import: 'default' })
-).map(([path, content]) => {
-  const slug = path.split('/').pop().replace(/\.md$/, '')
-  return { slug, content, headings: extractHeadings(content) }
-})
 
 const slugSet = new Set(pages.map((p) => p.slug))
 
@@ -55,8 +26,6 @@ const NO_HEADINGS = []
 // Matches the h2 scroll-margin-top in App.css: a heading at or above this line
 // counts as scrolled past.
 const HEADING_OFFSET = 88
-
-const slugLabel = (slug) => slug.replace(/-/g, ' ')
 
 // Git dates are calendar days, so format in UTC to keep a reader west of
 // Greenwich from seeing the day before.
@@ -177,6 +146,7 @@ const sidebar = [
 function Wiki() {
   const { page } = useParams()
   const navigate = useNavigate()
+  const { hash, key: locationKey } = useLocation()
   const activeSlug = page || 'Home'
   const activePage = pages.find((p) => p.slug === activeSlug)
   const headings = activePage?.headings ?? NO_HEADINGS
@@ -191,10 +161,10 @@ function Wiki() {
   // Landing on /wiki/Files#saving: the markdown renders after mount, so the
   // browser's own hash scroll has nothing to aim at yet.
   useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1))
+    const id = decodeURIComponent(hash.slice(1))
     if (!id) return
     document.getElementById(id)?.scrollIntoView({ block: 'start' })
-  }, [activeSlug])
+  }, [activeSlug, hash, locationKey])
 
   // Follow the reader down the page: the active section is the last heading
   // they have scrolled past. An IntersectionObserver leaves gaps here, since a
@@ -259,42 +229,46 @@ function Wiki() {
     <div className="page wiki">
       <div className="wiki-layout">
         <aside className="wiki-sidebar">
-          <nav>
-            {sidebar.map((name) => (
-              <div key={name}>
-                <Link
-                  to={name === 'Home' ? '/wiki' : `/wiki/${name}`}
-                  className={`wiki-sidebar-link${activeSlug === name ? ' active' : ''}`}
-                >
-                  {slugLabel(name)}
-                </Link>
-                {activeSlug === name && headings.length > 0 && (
-                  <div className="wiki-sidebar-sections">
-                    {headings.map((h) => (
-                      <a
-                        key={h.id}
-                        href={`#${h.id}`}
-                        className={`wiki-sidebar-section${activeHeadingId === h.id ? ' active' : ''}`}
-                        onClick={(e) => handleSectionClick(e, h.id)}
-                      >
-                        {h.text}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-          </nav>
+          <WikiSearch>
+            <nav>
+              {sidebar.map((name) => (
+                <div key={name}>
+                  <Link
+                    to={wikiPath(name)}
+                    className={`wiki-sidebar-link${activeSlug === name ? ' active' : ''}`}
+                  >
+                    {slugLabel(name)}
+                  </Link>
+                  {activeSlug === name && headings.length > 0 && (
+                    <div className="wiki-sidebar-sections">
+                      {headings.map((h) => (
+                        <a
+                          key={h.id}
+                          href={`#${h.id}`}
+                          className={`wiki-sidebar-section${activeHeadingId === h.id ? ' active' : ''}`}
+                          onClick={(e) => handleSectionClick(e, h.id)}
+                        >
+                          {h.text}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </nav>
+          </WikiSearch>
         </aside>
         <div className="wiki-mobile-nav">
-          <select
-            value={activeSlug}
-            onChange={(e) => navigate(e.target.value === 'Home' ? '/wiki' : `/wiki/${e.target.value}`)}
-          >
-            {sidebar.map((name) => (
-              <option key={name} value={name}>{slugLabel(name)}</option>
-            ))}
-          </select>
+          <WikiSearch>
+            <select
+              value={activeSlug}
+              onChange={(e) => navigate(wikiPath(e.target.value))}
+            >
+              {sidebar.map((name) => (
+                <option key={name} value={name}>{slugLabel(name)}</option>
+              ))}
+            </select>
+          </WikiSearch>
         </div>
         <article className="wiki-content">
           {activePage ? (
@@ -312,6 +286,9 @@ function Wiki() {
                 ),
                 h2: ({ children, ...props }) => (
                   <h2 id={headingId(nodeText(children))} {...props}>{children}</h2>
+                ),
+                h3: ({ children, ...props }) => (
+                  <h3 id={headingId(nodeText(children))} {...props}>{children}</h3>
                 ),
                 pre: CodeBlock,
               }}

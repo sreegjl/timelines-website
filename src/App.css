@@ -4832,6 +4832,120 @@ main:has(.home) {
   scrollbar-width: thin;
 }
 
+.wiki-search-box {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.wiki-search-box svg {
+  position: absolute;
+  top: 50%;
+  left: 0.75rem;
+  transform: translateY(-50%);
+  color: var(--color-text-subtle);
+  pointer-events: none;
+}
+
+/* Stays put while the sidebar scrolls under it */
+.wiki-sidebar .wiki-search-box {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--color-bg);
+}
+
+.wiki-search-box input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.4rem 1.9rem 0.4rem 2.05rem;
+  font-size: 0.88rem;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-surface) 35%, var(--color-bg));
+  border: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.wiki-search-box input::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.wiki-search-box input:focus {
+  border-color: var(--color-accent);
+}
+
+.wiki-search-box button {
+  position: absolute;
+  top: 50%;
+  right: 0.4rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-family: var(--font-sans);
+  color: var(--color-text-subtle);
+  font-size: 1.1rem;
+  line-height: 1;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.wiki-search-box button:hover {
+  color: var(--color-text);
+}
+
+.wiki-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.wiki-search-result {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  color: var(--color-text-subtle);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  scroll-margin: 3.5rem 0 0.5rem;
+}
+
+.wiki-search-result.active {
+  background: var(--color-surface);
+}
+
+.wiki-search-page {
+  font-size: 0.72rem;
+}
+
+.wiki-search-title {
+  color: var(--color-text);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.wiki-search-result mark {
+  color: inherit;
+  background: color-mix(in srgb, var(--color-highlight) 55%, transparent);
+  border-radius: 2px;
+}
+
+.wiki-search-empty {
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  color: var(--color-text-subtle);
+  font-size: 0.88rem;
+}
+
 .wiki-sidebar-link {
   display: block;
   padding: 0.4rem 0.75rem;
@@ -4906,6 +5020,7 @@ main:has(.home) {
 .wiki-content h3 {
   font-size: 1.1rem;
   margin: 1.5rem 0 0.5rem;
+  scroll-margin-top: 5rem;
 }
 
 .wiki-content p {
@@ -5446,6 +5561,13 @@ main:has(.home) {
 
   .wiki-mobile-nav {
     display: block;
+  }
+
+  /* 16px keeps iOS from zooming in on focus */
+  .wiki-search-box input {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    font-size: 1rem;
   }
 
   .hero h1 {
