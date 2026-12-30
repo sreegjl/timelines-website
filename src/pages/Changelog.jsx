@@ -7,6 +7,19 @@ function Changelog() {
   })
   const releases = [
     {
+      version: '0.10.0-alpha.1',
+      date: 'December 29, 2026',
+      changes: [
+        'Custom properties for characters, locations, books, and more, each with its own tab, icon, and fields',
+        'Nested groups that can fit their events, cover a custom range, or collapse to a slim bar',
+        'Notes, wiki pages, and sources on groups and tags, plus renaming a tag everywhere at once',
+        'Spans with multiple parents, labels beside short spans, and curved connection lines',
+        'Faster opening, scrolling, and zooming on large timelines, and more text that can be translated',
+        'Fixed new era dates, group bands disappearing after a reload, and out-of-range map coordinates',
+      ],
+      solid: true,
+    },
+    {
       version: '0.9.0-alpha.2',
       date: 'December 19, 2026',
       changes: [
