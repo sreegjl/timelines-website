@@ -21,7 +21,7 @@ Timelines are built from three element types:
 - **Spans** - a named period with a start and end; can branch off and merge with each other to show diverging and converging threads
 - **Eras** - large-scale categorizations that group spans and events into broader periods
 
-Groups layer elements into separate lanes. Tags let you filter and color-code across the whole timeline. **[[Notes]]** attach Markdown documents or MediaWiki links to any element.
+Groups layer elements into separate lanes. Tags let you filter and color-code across the whole timeline. **[[Custom-Properties]]** keep track of characters, locations, and anything else that comes up across your events and spans. **[[Notes]]** attach Markdown documents or MediaWiki links to any element.
 
 
 ---

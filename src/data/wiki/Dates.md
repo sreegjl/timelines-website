@@ -30,6 +30,8 @@ A negative year always means a year before year 0, but what gets written on the 
 
 **Positive Era** does the same for years after 0, such as `CE` or `AD`. Both are free text up to 10 characters, and both are labels only. When a negative year carries a label, the minus sign is dropped and the number is shown as a positive value. What gets stored in the file is always the plain signed number, so filters and sorting are unaffected by whatever the labels say.
 
+To put a label in front of the year instead, as in `AD 500` or `BCE 500`, turn on **Negative Era Before Year** or **Positive Era Before Year** in the same settings.
+
 ## No year zero
 
 By default, years are counted like a number line, so year 0 sits between -1 and 1. Historians count differently: 1 BCE is followed directly by 1 CE, with no year 0 in between. Turn on **No Year Zero** in the date settings to count years that way, so durations across the boundary come out right. For example, a span from 1 BCE to 1 CE lasts one year instead of two.
@@ -60,7 +62,7 @@ Dash-style ISO input is recognized whichever format is active, so `2026-07-04` a
 
 **Show Durations** in the timeline's appearance settings displays the length of every span and era. Calendar timelines use years, months, and days, such as `3 yrs, 8 mos, 5 days`; year-only timelines show years, such as `1,450 yrs`. Durations update automatically when an element's dates change.
 
-For timelines whose units are not years, set **Duration Unit** in the date settings. A geological timeline can use `Ma`, for example, so a range from `-3.5` to `-1.2` displays as `2.3 Ma`. Leaving it empty uses `yr` or `yrs`.
+For timelines whose units are not years, set **Duration Unit** in the date settings. A geological timeline can use `Ma`, for example, so a range from `-3.5` to `-1.2` displays as `2.3 Ma`. Leaving it empty uses `yr` or `yrs`. It isn't used while **Calendar View** is on, since durations are then shown in years, months, and days.
 
 On the canvas, a span's duration follows its date range and an era's follows its name. Spans and eras also gain a **Duration** row in the right panel. Hiding a span's date with **Hide Date** or **Hide Details** hides its duration too.
 

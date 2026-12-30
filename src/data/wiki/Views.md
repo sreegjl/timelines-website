@@ -13,7 +13,7 @@ The view switcher in the top bar has one button per view the timeline has turned
 | Alt+3 | Spreadsheet |
 | Alt+4 | Calendar |
 
-These shortcuts can be changed in app settings under **Hotkeys**.
+These shortcuts can be changed in app settings under **Hotkeys**. To make the switcher bigger, turn on **Large View Switcher** under **General**.
 
 ## Turning views on
 
@@ -33,6 +33,8 @@ Click a cell to select it, and Shift + click another to select the range between
 
 - **Delete** or **Backspace** clears them all, and copy, cut, and paste work on the whole selection.
 - **Apply to selected** in the right-click menu copies the value of the cell you clicked last into every other selected cell.
+
+Each [[Custom-Properties|custom property]] has its own column.
 
 ## Calendar
 

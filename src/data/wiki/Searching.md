@@ -43,6 +43,8 @@ tag:rom
 
 Shows elements with any tag containing that text, so `tag:rom` matches `roman` and `ancient rome`.
 
+Items in [[Custom-Properties|custom properties]] work the same way as tags here, so `#raphael` finds every event and span that has the character Raphael.
+
 In the filter menu and the sidebar's tag strip, Shift-click a tag to add it to the search query instead of filtering by it directly.
 
 **By date**
@@ -85,7 +87,7 @@ Shows elements whose note contains that text. Unlike plain search, this works al
 has:coords
 ```
 
-Shows only elements that have coordinates set (visible in [[Map-View|Map View]]).
+Shows only elements that have coordinates (visible in [[Map-View|Map View]]), whether set on the element or taken from a location.
 
 **Span families**
 

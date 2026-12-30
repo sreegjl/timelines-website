@@ -48,11 +48,11 @@ When deleting a timeline, you choose whether its notes and images are deleted wi
 
 You can turn a spreadsheet into a timeline. Export it as a `.csv` file, then drop it on the home screen or use **Import**. In the import window:
 
-- **Columns** - choose what each column becomes: title, date, end date, description, group, tags, or color. A title and a date are required; anything else can be set to **Don't import**.
+- **Columns** - choose what each column becomes: title, date, end date, description, group, tags, color, or a custom property. A title and a date are required; anything else can be set to **Don't import**.
 - **Date Order** - how to read dates like `03/04/2024`, as month/day/year or day/month/year. Plain years and `YYYY-MM-DD` dates are always understood.
 - **Preview** - shows how many events and spans will be created, and lists any rows that will be skipped because they have no title or no readable date.
 
-Rows with an end date after their start date become spans; the rest become events. Group names in the file create matching groups, and the timeline's start and end are set around your data.
+Rows with an end date after their start date become spans; the rest become events. Group names in the file create matching groups, and the timeline's start and end are set around your data. Any number of columns can be set to **Custom property**. Each becomes a [[Custom-Properties|custom property]] named after its header, and a cell can hold several items separated by commas.
 
 ## Working with files directly
 

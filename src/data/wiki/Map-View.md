@@ -20,7 +20,11 @@ Edit any event, span, or era and add **Coordinates** with **+ Add property**. Ei
 
 You can also paste coordinates the way Wikipedia, Google Maps, and GPS tools copy them, such as `51°30′26″N 0°7′39″W`, `51.507°N 0.128°W`, or `51.507; -0.128`. A pasted pair fills both boxes, and a single value like `0°7′39″W` goes to the box its letter names.
 
-Elements without coordinates simply don't appear on the map. Use the `has:coords` filter to see which elements still need coordinates - see [[Searching]].
+Elements without coordinates simply don't appear on the map, and neither do ones with an impossible latitude or longitude. Use the `has:coords` filter to see which elements still need coordinates - see [[Searching]].
+
+### Using a location's coordinates
+
+Events and spans without their own coordinates can use those of a [[Custom-Properties|custom property]] item, such as a location. This is on for properties made from the **Locations** preset, and can be turned on for any property with a **Coordinates** field using **Place events on the map** in **Edit Property**.
 
 ## Globe
 
@@ -52,6 +56,7 @@ With Map View enabled, the **Maps** section in Settings has:
 - **Tile URL** - point to your own tile server using `{z}`, `{x}`, and `{y}` placeholders. Leave blank to use OpenStreetMap. See the [list of alternate raster tile providers](https://wiki.openstreetmap.org/wiki/Raster_tile_providers) for other options.
 - **Scrollbar Date** - which markers to show for the date in the scrollbar at the bottom of the canvas: **All elements**, only those **Up to the date**, or only those **Active at the date**.
 - **Routes** and **Route Arrows** - see [Routes](#routes) above.
+- **Show Custom Properties** - show custom property items that have coordinates, such as locations, as their own markers.
 - **Event Marker**, **Span Marker**, and **Era Marker** - choose Pin, Circle, Square, Diamond, or Triangle for each element type. Events default to Pin, spans to Circle, and eras to Diamond.
 
 Under **Globe**:

@@ -1,6 +1,6 @@
 # Notes
 
-Any element can have one Markdown note and one MediaWiki article attached to it. Both appear in the right panel when the element is selected.
+Any element can have one Markdown note and one MediaWiki article attached to it, and so can groups, tags, and [[Custom-Properties|custom property]] items. Both appear in the right panel when the element is selected.
 
 ## Markdown Notes
 
