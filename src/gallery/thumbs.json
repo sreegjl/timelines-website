@@ -1,34 +1,50 @@
 {
   "advanced-timeline": {
-    "width": 3430,
-    "height": 1389
+    "width": 5488,
+    "height": 2222
   },
   "below-line-groups": {
-    "width": 2767,
-    "height": 1389
+    "width": 4428,
+    "height": 2222
   },
   "branches-merges": {
-    "width": 3430,
-    "height": 1389
+    "width": 5488,
+    "height": 2222
+  },
+  "calendar-view": {
+    "width": 3840,
+    "height": 2160
+  },
+  "custom-properties": {
+    "width": 3840,
+    "height": 2160
   },
   "large-timeline": {
-    "width": 2390,
-    "height": 1389
+    "width": 3824,
+    "height": 2222
+  },
+  "map-routes": {
+    "width": 3840,
+    "height": 2160
   },
   "map-view": {
-    "width": 2562,
-    "height": 1389
+    "width": 4100,
+    "height": 2222
   },
-  "parchment_v2_example": {
-    "width": 2816,
-    "height": 1389
+  "note-editor": {
+    "width": 3200,
+    "height": 1984
   },
   "spreadsheet-view": {
-    "width": 2752,
-    "height": 1389
+    "width": 4404,
+    "height": 2222
+  },
+  "the-universe": {
+    "width": 4506,
+    "height": 2222
   },
   "timeline-thumbnails": {
-    "width": 2392,
-    "height": 1389
+    "width": 3828,
+    "height": 2222
   }
 }
