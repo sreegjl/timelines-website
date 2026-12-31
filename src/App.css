@@ -1475,7 +1475,7 @@ main:has(.home) {
 
 .features-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.2rem;
 }
 
@@ -2295,7 +2295,7 @@ main:has(.home) {
   padding: 3px 6px;
 }
 
-@container (max-width: 460px) {
+@container (max-width: 429px) {
   .groups-canvas {
     height: calc(var(--u) * 310);
   }
@@ -5552,6 +5552,204 @@ main:has(.home) {
   margin: 0.5rem 0 1rem;
 }
 
+/* The row of buttons above a wiki demo */
+.demo-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 10px 10px 0;
+}
+
+.demo-tabs button {
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--color-ui-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.demo-tabs button:hover {
+  color: var(--color-text);
+}
+
+.demo-tabs button.is-active {
+  background: var(--color-surface-active);
+  color: var(--color-text);
+}
+
+.spans-canvas {
+  --u: max(100cqw / 520, 0.84px);
+  position: relative;
+  height: calc(var(--u) * 164);
+  overflow: hidden;
+  font-family: 'Lexend', sans-serif;
+}
+
+.spans-item {
+  --fill: var(--span-color);
+  position: absolute;
+  height: calc(var(--u) * 21);
+}
+
+/* solid tints, so grid lines and bends don't show through */
+.spans-item.is-dim {
+  --fill: color-mix(in srgb, var(--span-color) 20%, var(--color-card));
+}
+
+.spans-canvas .spans-bar {
+  top: 0;
+  height: 100%;
+  background: var(--fill);
+  line-height: calc(var(--u) * 21);
+  font-size: calc(var(--u) * 9.5);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.spans-item.is-dim .spans-bar {
+  color: color-mix(in srgb, var(--span-color) 65%, var(--color-card));
+}
+
+.spans-bend {
+  position: absolute;
+  background: var(--fill);
+  border-bottom-left-radius: calc(var(--u) * 8);
+  transition: background-color 0.25s ease;
+}
+
+.spans-bend.is-above {
+  border-radius: calc(var(--u) * 8) 0 0;
+}
+
+.spans-bend.is-end {
+  border-radius: 0 0 calc(var(--u) * 8);
+}
+
+.search-demo {
+  padding-bottom: 10px;
+  color: var(--color-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.search-demo-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 10px 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--color-surface-active);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.search-demo-field svg {
+  width: 14px;
+  height: 14px;
+}
+
+.search-demo-field svg,
+.search-demo-field span {
+  color: var(--color-ui-muted);
+}
+
+/* tall enough for every row, so the page doesn't move as results change */
+.wiki-content .search-demo-list {
+  height: 210px;
+  margin: 0;
+  padding: 0 10px;
+  list-style: none;
+  color: var(--color-text);
+}
+
+.wiki-content .search-demo-list li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 30px;
+  margin: 0;
+  padding: 0 6px;
+  color: inherit;
+}
+
+.search-demo-type {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin: 0 2px;
+  border-radius: 50%;
+  background: var(--color-ui-muted);
+}
+
+.search-demo-type.is-span {
+  width: 12px;
+  height: 3px;
+  margin: 0;
+  border-radius: 2px;
+}
+
+.search-demo-type.is-era {
+  width: 10px;
+  height: 10px;
+  margin: 0 1px;
+  border-radius: 2px;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--color-ui-muted);
+}
+
+.search-demo-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.search-demo-tag,
+.search-demo-date {
+  color: var(--color-ui-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.search-demo-date {
+  width: 9em;
+  text-align: right;
+}
+
+@container (max-width: 460px) {
+  .search-demo .demo-tabs button {
+    padding: 4px 7px;
+  }
+
+  .search-demo-date {
+    width: auto;
+  }
+}
+
+.wiki-demo {
+  max-width: 35rem;
+  margin: 0.5rem 0 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-card);
+}
+
+.wiki-demo > div {
+  border-bottom: none;
+}
+
+.wiki-demo p {
+  margin: 0;
+}
+
+.wiki-demo img {
+  margin: 0;
+  border-radius: 0;
+}
+
 .wiki-content strong {
   color: var(--color-text);
   font-weight: 600;
@@ -5957,9 +6155,42 @@ main:has(.home) {
 
 }
 
-@media (max-width: 900px) {
-  .features-grid-wide {
+@media (min-width: 641px) and (max-width: 1100px) {
+  .promo-span-demo {
+    --demo-scale: 0.47;
+    flex: none;
+    transform: none;
+  }
+}
+
+@media (max-width: 930px) {
+  .features-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Between phone and desktop, the demo sits beside its text */
+@media (min-width: 641px) and (max-width: 930px) {
+  .features-grid:not(.features-grid-wide) .feature-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+  }
+
+  .features-grid:not(.features-grid-wide) .feature-demo {
+    height: 100%;
+    min-height: 150px;
+    border-bottom: none;
+    border-right: 1px solid var(--color-border);
+  }
+
+  .feature-demo-events {
+    align-items: flex-end;
+    padding-top: 0;
+  }
+
+  .events-demo-stack {
+    transform-origin: center bottom;
   }
 }
 
@@ -6010,16 +6241,6 @@ main:has(.home) {
     min-height: calc(100svh - 64px);
     padding-top: 2.75rem;
     padding-bottom: 3rem;
-  }
-
-  .features-grid {
-    grid-template-columns: 1fr;
-    max-width: 440px;
-    margin: 0 auto;
-  }
-
-  .features-grid-wide {
-    margin-top: 1.2rem;
   }
 
   .features {
@@ -6197,6 +6418,26 @@ main:has(.home) {
 }
 
 @media (max-width: 640px) {
+  .survey-callout {
+    flex-direction: column;
+    gap: 1.1rem;
+    padding: 1.6rem 1.5rem;
+    text-align: center;
+  }
+
+  .survey-callout p {
+    text-wrap: balance;
+  }
+
+  .features-grid {
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .features-grid-wide {
+    margin-top: 1.2rem;
+  }
+
   .navbar-hamburger {
     display: flex;
   }
@@ -6280,14 +6521,15 @@ main:has(.home) {
   }
 
   .hero-titlebar-controls,
+  .hero-titlebar-views,
   .hero-actionbar {
     display: none;
   }
 
-  .hero-titlebar-views {
-    position: static;
-    transform: none;
-    margin-right: 6px;
+  .hero-titlebar-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   .hero-canvas {

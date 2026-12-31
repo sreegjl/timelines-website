@@ -6,6 +6,8 @@ To apply a theme, open app settings and go to the general tab. Select a theme fr
 
 To set a theme for a specific timeline, open that timeline's settings and choose a theme from the appearance tab.
 
+![Demo: the same timeline in four themes](/wiki/demo/themes)
+
 ## Custom Themes
 
 You can install additional themes or create your own. Theme files are `.json` files stored in your themes folder. To open it, go to App Settings -> General and click on the folder icon next to App Theme.

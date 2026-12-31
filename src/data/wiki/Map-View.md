@@ -2,6 +2,8 @@
 
 Map View plots your events, spans, and eras on a real-world map using their coordinates, as an alternative to the timeline canvas. It's off by default and opt-in per timeline. The map can be shown flat or as a 3D globe, and routes can connect elements in date order.
 
+![Demo: switch between the flat map and the globe](/wiki/demo/map)
+
 > Map View renders with [MapLibre](https://maplibre.org/) and needs WebGL. If WebGL isn't available on your computer, the map shows a message instead.
 
 On the map:

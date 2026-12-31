@@ -4,6 +4,13 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import usePageMeta from '../hooks/usePageMeta'
 import WikiSearch from '../components/WikiSearch'
+import GroupsDemo from '../components/GroupsDemo'
+import PropertiesDemo from '../components/PropertiesDemo'
+import MapDemo from '../components/MapDemo'
+import SearchDemo from '../components/SearchDemo'
+import SpansDemo from '../components/SpansDemo'
+import SpreadsheetDemo from '../components/SpreadsheetDemo'
+import ThemesDemo from '../components/ThemesDemo'
 import { headingId, pages, slugLabel, wikiPath } from '../data/wikiPages'
 import { wikiIndexLd, wikiArticleLd } from '../data/structuredData'
 import wikiDates from 'virtual:wiki-dates'
@@ -36,6 +43,19 @@ const formatDate = (isoDate) =>
     day: 'numeric',
     timeZone: 'UTC',
   })
+
+// ![alt](/wiki/demo/groups) on its own line puts a demo in a page
+const demos = {
+  groups: GroupsDemo,
+  map: MapDemo,
+  properties: PropertiesDemo,
+  search: SearchDemo,
+  spans: SpansDemo,
+  spreadsheet: SpreadsheetDemo,
+  themes: ThemesDemo,
+}
+
+const demoFor = (src) => demos[/^\/wiki\/demo\/(\w+)$/.exec(src)?.[1]]
 
 function resolveWikiLinks(content) {
   return content.replace(/\[\[([^\]]+)\]\]/g, (_, target) => {
@@ -123,6 +143,30 @@ function CodeBlock({ children, ...props }) {
       </button>
     </div>
   )
+}
+
+// Kept outside the page so scrolling to a new section doesn't remount the demos and reset them
+const markdownComponents = {
+  a: ({ href, children, ...props }) => {
+    if (href && href.startsWith('/')) {
+      return <Link to={href}>{children}</Link>
+    }
+    return <a href={href} target="_blank" rel="noopener noreferrer" {...props}>{children}</a>
+  },
+  img: ({ src, alt, ...props }) => {
+    const Demo = demoFor(src)
+    if (Demo) return <div className="wiki-demo" role="group" aria-label={alt}><Demo /></div>
+    return <img src={src} alt={alt} loading="lazy" {...props} />
+  },
+  // a demo can't sit inside a paragraph
+  p: ({ node, children }) => (demoFor(node.children[0]?.properties?.src) ? children : <p>{children}</p>),
+  h2: ({ children, ...props }) => (
+    <h2 id={headingId(nodeText(children))} {...props}>{children}</h2>
+  ),
+  h3: ({ children, ...props }) => (
+    <h3 id={headingId(nodeText(children))} {...props}>{children}</h3>
+  ),
+  pre: CodeBlock,
 }
 
 const sidebar = [
@@ -274,24 +318,7 @@ function Wiki() {
           {activePage ? (
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
-              components={{
-                a: ({ href, children, ...props }) => {
-                  if (href && href.startsWith('/')) {
-                    return <Link to={href}>{children}</Link>
-                  }
-                  return <a href={href} target="_blank" rel="noopener noreferrer" {...props}>{children}</a>
-                },
-                img: ({ src, alt, ...props }) => (
-                  <img src={src} alt={alt} loading="lazy" {...props} />
-                ),
-                h2: ({ children, ...props }) => (
-                  <h2 id={headingId(nodeText(children))} {...props}>{children}</h2>
-                ),
-                h3: ({ children, ...props }) => (
-                  <h3 id={headingId(nodeText(children))} {...props}>{children}</h3>
-                ),
-                pre: CodeBlock,
-              }}
+              components={markdownComponents}
             >
               {resolveWikiLinks(activePage.content)}
             </ReactMarkdown>

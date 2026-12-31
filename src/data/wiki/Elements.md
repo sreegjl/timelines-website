@@ -84,6 +84,8 @@ Spans support three types of relationships with other spans:
 - **Extend** (`extendFrom`) - the span continues another span on the same lane. It can start exactly where the other ends, for a seamless continuation, or any time after, leaving a gap between them.
 - **Merge** (`mergeParents`) - a visual-only connection showing that this span converges into one or more spans at its end point. A span merging into several spans is moved between them so its connectors don't overlap; otherwise no lane change occurs. Files saved before 0.9.0-alpha.2 store a single target in `mergeParent`, which still works.
 
+![Demo: spans that branch, extend, and merge](/wiki/demo/spans)
+
 A span can branch or extend from more than one span. Add each one in the **Parent** field in the right panel. The first decides where the span sits, and the others only add connecting lines. If a parent ended before the span starts, a line crosses the gap between them. Only spans that start at or before this one can be its parents.
 
 All three relationships, along with an event's parent span, are what the `family:` filter follows. It isolates a span together with everything descending from it, and Shift-clicking a span on the canvas does the same thing. See [[Searching]].

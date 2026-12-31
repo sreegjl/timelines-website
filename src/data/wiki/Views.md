@@ -29,6 +29,8 @@ The switcher only appears once a timeline has more than one view.
 
 The Spreadsheet view lists every element as a row, so you can edit many elements at once without opening each one in the right panel. Before 0.9.0 this was called the Table View.
 
+![Demo: sort a spreadsheet by its columns](/wiki/demo/spreadsheet)
+
 Click a cell to select it, and Shift + click another to select the range between them. Ctrl + click (Cmd + click on Mac) adds a single cell to the selection, from any row or column, or removes one that's already selected. With several cells selected:
 
 - **Delete** or **Backspace** clears them all, and copy, cut, and paste work on the whole selection.

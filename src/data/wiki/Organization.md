@@ -57,6 +57,8 @@ A nested group can't run the full timeline. Setting its width to **Full timeline
 
 Click the arrow next to a group's title on the timeline to shrink the group to a slim bar that shows its title and how many elements are in it. Click it again to open the group. **Collapse Group** and **Expand Group** in the right-click menu on the timeline do the same.
 
+![Demo: collapse and expand groups](/wiki/demo/groups)
+
 - Selecting something inside a collapsed group, such as from the sidebar, opens the group.
 - Arrows between connected events point to the bar while their event is hidden. Lines between spans are hidden until you open the group.
 - Collapsed groups are saved with the timeline. In the web viewer, opening or collapsing a group doesn't change the file.

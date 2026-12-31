@@ -38,6 +38,8 @@ If you change a field's type, values that don't fit the new type are hidden inst
 
 Open a property's tab and click **Add** to create an item, or click an existing one to open it in the right panel. There you can fill in its fields, set a color, and attach a note, a wiki article, or sources (see [[Notes]]). The panel also lists every event and span the item is on.
 
+![Demo: browse characters, locations, artifacts, and story arcs](/wiki/demo/properties)
+
 Each name can only be in one property. To turn a regular tag into an item, right-click it in the Tags tab and choose **Move to** followed by the property's name.
 
 ## Adding items to events and spans

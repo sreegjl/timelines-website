@@ -2,6 +2,8 @@
 
 The search bar in the sidebar (Timeline tab) and the global search overlay (Ctrl+F) both support advanced filter syntax on top of plain text search. The global search also looks inside notes.
 
+![Demo: try a few searches](/wiki/demo/search)
+
 ## Plain Text
 
 Typing any word filters elements whose title contains that word (case-insensitive).
