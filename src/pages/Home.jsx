@@ -6,6 +6,8 @@ import { softwareApplication } from '../data/structuredData'
 import { faq, faqLd } from '../data/faq'
 import GplV3Logo from '../components/GplV3Logo'
 import { HeroCanvas, HeroSidebarList } from '../components/HeroDemo'
+import GroupsDemo from '../components/GroupsDemo'
+import PropertiesDemo from '../components/PropertiesDemo'
 import MapDemo from '../components/MapDemo'
 import CalendarDemo from '../components/CalendarDemo'
 
@@ -107,7 +109,6 @@ function Home({ activeThemeId, onThemeSelect }) {
         </div>
 
         <div className="hero-demo" aria-hidden="true">
-          <img className="hero-demo-img" src={`${import.meta.env.BASE_URL}timeline.webp`} alt="Timelines app screenshot" />
           <div className="hero-timeline">
             <div className="hero-titlebar">
               <div className="hero-titlebar-brand">
@@ -275,8 +276,7 @@ function Home({ activeThemeId, onThemeSelect }) {
           <h2>Events, Spans, and Eras.</h2>
           <p className="features-intro">
             Place a moment at a single point, stretch a period across centuries, and layer broad eras behind it all
-            {' '}with three primitives that compose into any timeline you can imagine. Tags and groups make it easy
-            {' '}to filter and organize everything.
+            {' '}with three primitives that compose into any timeline you can imagine.
           </p>
         </div>
         <div className="features-grid">
@@ -377,6 +377,23 @@ function Home({ activeThemeId, onThemeSelect }) {
             <div className="feature-card-body">
               <h3>Eras</h3>
               <p>Wrap stretches of time into named eras that wash across the whole canvas, giving structure and rhythm to even the busiest timeline.</p>
+            </div>
+          </div>
+        </div>
+        <div className="features-grid features-grid-wide">
+          <div className="feature-card">
+            <GroupsDemo />
+            <div className="feature-card-body">
+              <h3>Groups &amp; Tags</h3>
+              <p>Nest related events and spans together, collapse what you&rsquo;re not working on, and filter by tag.</p>
+            </div>
+          </div>
+
+          <div className="feature-card">
+            <PropertiesDemo />
+            <div className="feature-card-body">
+              <h3>Custom Properties</h3>
+              <p>Keep track of characters, locations, artifacts, story arcs, or anything else, each with its own fields and links.</p>
             </div>
           </div>
         </div>
@@ -643,8 +660,7 @@ function Home({ activeThemeId, onThemeSelect }) {
           <span className="views-eyebrow">Multiple Views</span>
           <h2>More than a timeline.</h2>
           <p className="views-intro">
-            Access the same timeline data through multiple interfaces, with map, spreadsheet, and calendar views available now
-            and additional views to follow.
+            Access the same timeline data through multiple interfaces, with map, spreadsheet, and calendar views.
           </p>
         </div>
 
@@ -755,7 +771,7 @@ function Home({ activeThemeId, onThemeSelect }) {
           <p className="sync-intro">
             Connect your library to a GitHub repo you own. Every device stays in step, every sync is a
             {' '}version you can restore, and any timeline in a public repo gets a link that opens in the
-            {' '}browser with its images and notes intact.
+            {' '}browser with its images and notes intact. You can also export any timeline as a PNG or MP4.
           </p>
         </div>
       </section>

@@ -300,12 +300,6 @@ main:has(.home) {
   width: 100%;
 }
 
-.hero-demo-img {
-  display: none;
-  width: 100%;
-  max-width: 900px;
-}
-
 .hero-timeline {
   position: relative;
   width: 100%;
@@ -1925,6 +1919,434 @@ main:has(.home) {
   width: 100%;
   background: #7d8960;
   color: #dbe4c9;
+}
+
+/* The groups and custom properties cards, which hold small working demos */
+.features-grid-wide {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1.2rem;
+}
+
+.live-demo {
+  container-type: inline-size;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.live-demo button {
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.live-demo svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* --u is one canvas unit. The canvas is 520 units wide; below the minimum its right side is cropped
+   instead of getting too small to read. */
+.groups-canvas {
+  --u: max(100cqw / 520, 0.84px);
+  position: relative;
+  height: max(326px, var(--u) * 310);
+  overflow: hidden;
+  font-family: 'Lexend', sans-serif;
+}
+
+.groups-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.groups-grid {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: color-mix(in srgb, var(--color-border) 40%, transparent);
+}
+
+.groups-box,
+.groups-span,
+.groups-stem,
+.groups-card,
+.groups-axis,
+.groups-tick {
+  position: absolute;
+  box-sizing: border-box;
+}
+
+.groups-box {
+  border: calc(var(--u) * 2) solid color-mix(in srgb, var(--group-color) 70%, transparent);
+  border-radius: calc(var(--u) * 6);
+  background: color-mix(in srgb, var(--group-color) 20%, transparent);
+}
+
+.groups-box.is-collapsed {
+  background: color-mix(in srgb, var(--group-color) 45%, transparent);
+}
+
+.groups-label {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  height: calc(var(--u) * 14);
+  padding: 0 calc(var(--u) * 6) 0 calc(var(--u) * 4);
+  border-bottom-right-radius: calc(var(--u) * 6);
+  background: color-mix(in srgb, var(--group-color) 70%, transparent);
+  color: var(--color-text);
+  font-size: calc(var(--u) * 9);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.groups-box.is-collapsed .groups-label {
+  background: none;
+}
+
+/* the label is only 14 units tall, so the tappable area is bigger than it looks */
+.groups-label::after {
+  content: '';
+  position: absolute;
+  inset: -4px -10px -6px -4px;
+}
+
+.groups-label svg {
+  width: calc(var(--u) * 10);
+  height: calc(var(--u) * 10);
+  stroke-width: 2.5;
+}
+
+.groups-box.is-collapsed .groups-label svg {
+  transform: rotate(-90deg);
+}
+
+.groups-label:hover {
+  color: color-mix(in srgb, var(--color-text) 70%, var(--group-color));
+}
+
+.groups-count {
+  margin-left: calc(var(--u) * 3);
+  opacity: 0.7;
+}
+
+.groups-span {
+  height: calc(var(--u) * 17);
+  line-height: calc(var(--u) * 17);
+  overflow: hidden;
+  color: #fff;
+  font-size: calc(var(--u) * 9);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.groups-span span {
+  margin-left: calc(var(--u) * 3);
+  opacity: 0.75;
+  font-size: calc(var(--u) * 8);
+}
+
+.groups-stem {
+  width: calc(var(--u) * 2);
+  margin-left: calc(var(--u) * -1);
+  background: currentColor;
+}
+
+.groups-stem::after {
+  content: '';
+  position: absolute;
+  bottom: calc(var(--u) * -3);
+  left: 50%;
+  width: calc(var(--u) * 6);
+  height: calc(var(--u) * 6);
+  border-radius: 50%;
+  background: currentColor;
+  transform: translateX(-50%);
+}
+
+.groups-axis {
+  left: 0;
+  right: 0;
+  height: calc(var(--u) * 2);
+  background: var(--color-text);
+}
+
+.groups-tick {
+  margin-top: calc(var(--u) * 6);
+  transform: translateX(-50%);
+  color: var(--color-text);
+  font-size: calc(var(--u) * 9);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.groups-card {
+  width: calc(var(--u) * 108);
+  height: calc(var(--u) * 30);
+  padding: calc(var(--u) * 2) calc(var(--u) * 5);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--u) * 1);
+  background: var(--color-surface);
+  border: calc(var(--u) * 2) solid;
+  border-radius: calc(var(--u) * 6);
+}
+
+.groups-card-title {
+  color: var(--color-text);
+  font-size: calc(var(--u) * 8.5);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.groups-card-date {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-text-muted);
+  font-size: calc(var(--u) * 7.5);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.groups-tag {
+  padding: 0 calc(var(--u) * 6);
+  border-radius: 999px;
+  color: #fff;
+  font-size: calc(var(--u) * 7);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* The app's left and right panels, side by side without the timeline between them */
+.props-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+  gap: 12px;
+  height: 326px;
+  box-sizing: border-box;
+  padding: 14px;
+}
+
+.props-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-surface);
+  font-size: 12px;
+}
+
+.props-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--color-surface-active);
+}
+
+.props-tab {
+  display: flex;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-ui-muted);
+}
+
+.props-tab svg {
+  width: 14px;
+  height: 14px;
+}
+
+.props-tab:hover {
+  color: var(--color-text);
+}
+
+.props-tab.is-active {
+  background: var(--color-surface-active);
+  color: var(--color-text);
+}
+
+.props-list {
+  padding: 11px 8px;
+}
+
+.props-head {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 6px 6px;
+  color: var(--color-ui-muted);
+  font-size: 0.786em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.props-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 5px 6px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 0.929em;
+  font-weight: 500;
+  text-align: left;
+}
+
+.props-row:hover {
+  background: color-mix(in srgb, var(--color-surface-active), transparent 40%);
+}
+
+.props-row.is-selected {
+  background: var(--color-surface-active);
+}
+
+.props-row svg {
+  width: 13px;
+  height: 13px;
+}
+
+.props-row-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.props-row-meta {
+  color: var(--color-ui-muted);
+  font-size: 0.857em;
+  white-space: nowrap;
+}
+
+.props-body {
+  flex: 1;
+  min-height: 0;
+  padding: 11px 12px;
+  overflow-y: auto;
+}
+
+/* undoes the card's own paragraph style */
+.props-body .hrp-group p {
+  font-size: 0.929em;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.props-field {
+  color: var(--color-ui-muted);
+  font-size: 0.929em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.props-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2px 8px;
+}
+
+.props-link {
+  padding: 0;
+  background: none;
+  transform: none;
+}
+
+.props-name svg,
+.props-link svg {
+  width: 11px;
+  height: 11px;
+  margin-right: 4px;
+  vertical-align: -1px;
+}
+
+.props-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.props-elements {
+  margin: 10px -12px 0;
+  padding: 10px 6px 0;
+  border-top: 1px solid var(--color-surface-active);
+}
+
+.props-elements .props-row {
+  padding: 3px 6px;
+}
+
+@container (max-width: 460px) {
+  .groups-canvas {
+    height: calc(var(--u) * 310);
+  }
+
+  .props-stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 270px;
+    height: auto;
+  }
+
+  /* the tabs and links are enough to get around, and the list would double the height */
+  .props-list {
+    display: none;
+  }
+
+  .props-tabs {
+    justify-content: space-between;
+    border-bottom: none;
+  }
+
+  .props-tab {
+    padding: 8px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .groups-content,
+  .groups-box,
+  .groups-span,
+  .groups-stem,
+  .groups-card,
+  .groups-axis,
+  .groups-tick {
+    transition: top 0.25s ease, height 0.25s ease;
+  }
+
+  .groups-label svg {
+    transition: transform 0.25s ease;
+  }
+
+  .groups-span,
+  .groups-stem,
+  .groups-card {
+    animation: groups-appear 0.3s ease;
+  }
+}
+
+@keyframes groups-appear {
+  from {
+    opacity: 0;
+  }
 }
 
 .notes-section {
@@ -5535,6 +5957,12 @@ main:has(.home) {
 
 }
 
+@media (max-width: 900px) {
+  .features-grid-wide {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 800px) {
   .hero-sidebar {
     display: none;
@@ -5588,6 +6016,10 @@ main:has(.home) {
     grid-template-columns: 1fr;
     max-width: 440px;
     margin: 0 auto;
+  }
+
+  .features-grid-wide {
+    margin-top: 1.2rem;
   }
 
   .features {
@@ -5838,12 +6270,39 @@ main:has(.home) {
     font-size: 2rem;
   }
 
-  .hero-demo-img {
-    display: block;
+  /* a zoomed-in crop, since the whole canvas is unreadable at this width */
+  .hero-demo {
+    margin-top: 2.5rem;
   }
 
   .hero-timeline {
+    height: 440px;
+  }
+
+  .hero-titlebar-controls,
+  .hero-actionbar {
     display: none;
+  }
+
+  .hero-titlebar-views {
+    position: static;
+    transform: none;
+    margin-right: 6px;
+  }
+
+  .hero-canvas {
+    --crop-left: 385px;
+    left: calc(var(--crop-left) * -0.74);
+    transform: scale(0.74);
+  }
+
+  .hero-canvas-group-label {
+    left: calc(400px + var(--crop-left));
+  }
+
+  /* keeps names in view on spans that start left of the crop */
+  .hero-canvas-span .span-title {
+    margin-left: max(0px, var(--crop-left) - max(0px, var(--left)));
   }
 
   .marketplace-grid {

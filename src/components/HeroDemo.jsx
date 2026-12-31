@@ -241,7 +241,7 @@ export function HeroCanvas() {
         const { left, width } = spanBox(s)
         return (
           <div key={s.id} className={`hero-canvas-span ${s.size || 'normal'}`}
-            style={{ left, width, top: s.y, height: s.h, background: s.color, paddingLeft: Math.max(8, 8 - left) }}>
+            style={{ '--left': `${left}px`, left, width, top: s.y, height: s.h, background: s.color, paddingLeft: Math.max(8, 8 - left) }}>
             <span className="span-title">{s.title}</span>
             <span className="span-years">{s.start} – {s.end} BCE</span>
           </div>
