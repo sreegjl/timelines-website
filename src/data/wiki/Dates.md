@@ -2,6 +2,8 @@
 
 Every date in Timelines is one of three things: a year, a calendar date, or a dynamic keyword that resolves to the present. This page covers how to write them, how they are displayed, and the settings that control the timeline's own span of time. Most date settings are in the **Dates** section of the timeline's settings.
 
+![Demo: the same dates with different era labels](/wiki/demo/dates)
+
 ## Writing dates
 
 Date fields (an event's **Date**, a span or era's **Start** and **End**) accept whatever precision you need:

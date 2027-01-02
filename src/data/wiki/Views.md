@@ -42,6 +42,8 @@ Each [[Custom-Properties|custom property]] has its own column.
 
 The Calendar view shows dated elements on a month or a year calendar. Use **Month** and **Year** at the top to switch between them, the arrows to move between months or years, and **Today** to jump back to the current date. Navigation stays inside the timeline's own start and end points.
 
+![Demo: switch the calendar between month and year](/wiki/demo/calendar)
+
 - **Month** - events are listed on their day and spans run as bars across the days they cover. When a day has more than fits, a **+N more** button appears; hover it to see the rest, or click it to select the next one.
 - **Year** - every month at once, with a colored dot on each day for the elements on it. Spans mark only their start day. Click a month to open it.
 

@@ -15,6 +15,8 @@ The editor supports standard Markdown, plus two additional syntax extensions:
 
 The switch at the top of the note toggles between two ways of editing. Your choice is remembered.
 
+![Demo: switch a note between Live and Source](/wiki/demo/notes)
+
 - **Live** shows the note formatted as it will render: headings at their size, bold and highlights applied, links underlined, images shown inline, and task lists as clickable checkboxes. The Markdown reappears only where you're editing: inside the bold word or link under the cursor, or on the current line for headings, quotes, and list bullets. **Ctrl/Cmd+click** a link to open it.
 - **Source** shows the plain Markdown with light syntax coloring.
 

@@ -4,10 +4,11 @@ const FIRST_YEAR = 1160
 const PX_PER_YEAR = 2.6
 const OFF_LEFT = -20
 const OFF_RIGHT = 540
-const LANE = 32
+const LANE = 26
 const TOP = 22
 const SPAN_H = 21
-const BEND = 12
+// like the app, a bend is as wide as its span is tall
+const BEND = SPAN_H + 1
 const xOf = (year) => (year - FIRST_YEAR) * PX_PER_YEAR
 const u = (n) => `calc(var(--u) * ${n})`
 
@@ -30,15 +31,15 @@ export default function SpansCanvas({ lit }) {
       {spans.map((s) => {
         const left = s.left - (s.branches ? BEND : 0)
         const right = s.right + (s.merges ? BEND : 0)
-        // a bend covers the span's own lane and the gap to the middle one
-        const bend = { top: u(s.lane === 0 ? 0 : SPAN_H - LANE), height: u(LANE), width: u(BEND) }
-        const up = s.lane === 0 ? ' is-above' : ''
+        // runs from behind the span to just under the middle one, so no seam shows at either end
+        const bend = { top: u(s.lane === 0 ? SPAN_H / 2 : SPAN_H - LANE - 1), height: u(LANE - SPAN_H / 2 + 1), width: u(BEND) }
+        const turns = `${s.lane === 0 ? ' is-above' : ''}${s.branches ? ' turns-start' : ''}${s.merges ? ' turns-end' : ''}`
         return (
           <div key={s.id} className={`spans-item${lit && !lit.includes(s.id) ? ' is-dim' : ''}`}
             style={{ '--span-color': s.color, left: u(left), width: u(right - left), top: u(TOP + s.lane * LANE), zIndex: s.lane === 1 ? 1 : 0 }}>
-            {s.branches && <span className={`spans-bend${up}`} style={{ ...bend, left: 0 }} />}
-            {s.merges && <span className={`spans-bend is-end${up}`} style={{ ...bend, right: 0 }} />}
-            <span className="groups-span spans-bar" style={{ left: u(s.branches ? BEND : 0), right: u(s.merges ? BEND : 0), paddingLeft: u(8 + Math.max(0, -left)) }}>
+            {s.branches && <span className="spans-bend" style={{ ...bend, left: 0 }} />}
+            {s.merges && <span className="spans-bend" style={{ ...bend, right: 0 }} />}
+            <span className={`groups-span spans-bar${turns}`} style={{ left: 0, right: 0, paddingLeft: u(8 + (s.branches ? BEND : Math.max(0, -left))) }}>
               {s.title} {s.years && <span>{s.years}</span>}
             </span>
           </div>

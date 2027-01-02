@@ -6,7 +6,11 @@ To apply a theme, open app settings and go to the general tab. Select a theme fr
 
 To set a theme for a specific timeline, open that timeline's settings and choose a theme from the appearance tab.
 
-![Demo: the same timeline in four themes](/wiki/demo/themes)
+Pick a theme below, then click any color to change it. The names are the ones used in theme files, see [Custom Themes](/wiki/Themes#custom-themes).
+
+![Demo: switch between four themes and change their colors](/wiki/demo/themes)
+
+**Download Theme** saves your version as a theme file. To use it in the app, open the marketplace from the home page, go to the **Local** tab, and add the file with **Import Theme**. To rename the theme, change `name` in the file first.
 
 ## Custom Themes
 

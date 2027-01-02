@@ -38,6 +38,8 @@ Right-click an event and choose **Convert to Span** to turn it into a span that 
 
 An event marks a single point in time. It appears as a labeled marker on the canvas at its date.
 
+![Demo: two events with dates and tags](/wiki/demo/events)
+
 **Properties:**
 - **Name** - the event label
 - **Date** - a single year or calendar date
@@ -136,6 +138,8 @@ When a span is too short for its name, the name is cut off. Turn on **Labels Bes
 An era is a large-scale categorization that provides context across a broad period of time. Unlike spans, eras don't belong to a group.
 
 When eras overlap in time, they are stacked automatically. Shorter eras are placed above longer ones that contain them, touching edge to edge. This happens without any manual configuration, so nesting eras of different scales (e.g. a century inside a millennium) will stack them correctly on the canvas.
+
+![Demo: three shorter eras stacked above the longer one that contains them](/wiki/demo/eras)
 
 **Properties:**
 - **Name** - the era label

@@ -4,7 +4,13 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import usePageMeta from '../hooks/usePageMeta'
 import WikiSearch from '../components/WikiSearch'
+import CalendarDemo from '../components/CalendarDemo'
+import DatesDemo from '../components/DatesDemo'
+import EditorDemo from '../components/EditorDemo'
+import ErasDemo from '../components/ErasDemo'
+import EventsDemo from '../components/EventsDemo'
 import GroupsDemo from '../components/GroupsDemo'
+import NotesDemo from '../components/NotesDemo'
 import PropertiesDemo from '../components/PropertiesDemo'
 import MapDemo from '../components/MapDemo'
 import SearchDemo from '../components/SearchDemo'
@@ -46,8 +52,15 @@ const formatDate = (isoDate) =>
 
 // ![alt](/wiki/demo/groups) on its own line puts a demo in a page
 const demos = {
+  calendar: () => <CalendarDemo switchable />,
+  dates: DatesDemo,
+  // a still, so its links and buttons are switched off
+  editor: () => <div className="editor-demo" inert><EditorDemo /></div>,
+  eras: ErasDemo,
+  events: EventsDemo,
   groups: GroupsDemo,
   map: MapDemo,
+  notes: NotesDemo,
   properties: PropertiesDemo,
   search: SearchDemo,
   spans: SpansDemo,

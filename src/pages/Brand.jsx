@@ -77,16 +77,15 @@ function Brand() {
     <div className="page brand">
       <h1 className="page-title">Brand guidelines</h1>
       <p className="page-subtitle">
-        Assets and guidelines for blogs, videos, and anywhere else you mention Timelines.
+        Assets and guidelines for blogs, videos, and anywhere else you mention Timelines Studio.
       </p>
 
       <section className="brand-section">
         <h2>The name</h2>
         <p>
-          The app is called <strong>Timelines</strong>. The full project
-          name is <strong>Timelines Studio</strong>, and the website is{' '}
-          <a href="https://www.timelines.studio/">timelines.studio</a>. In logos and wordmarks the
-          name appears lowercase, but in writing please capitalize it.
+          The app is called <strong>Timelines Studio</strong>, or <strong>Timelines</strong> for
+          short. Please use the full name the first time you mention it. The logo and wordmark are
+          lowercase, but in writing, please capitalize the name.
         </p>
       </section>
 

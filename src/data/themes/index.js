@@ -17,51 +17,42 @@ export function getThemeById(themeId) {
   return themeCatalog.find((theme) => theme.id === themeId) ?? themeCatalog[0]
 }
 
+// The site's CSS variables for a theme, for the whole page or a single demo
+export function themeVariables({ colors, font }) {
+  return {
+    '--color-bg': colors['app-bg'],
+    '--color-bg-alt': colors['light-bg'],
+    '--color-surface': colors.surface,
+    '--color-card': colors['inset-bg'],
+    '--color-border': colors['border-color'],
+    '--color-ui-muted': colors['ui-muted'],
+    '--color-surface-active': colors['surface-active'],
+    '--color-text': colors['text-primary'],
+    '--color-text-muted': colors['text-muted'],
+    '--color-text-subtle': colors['text-subtle'],
+    '--color-accent': colors['link-color'],
+    '--color-accent-hover': `color-mix(in srgb, ${colors['link-color']} 88%, ${colors['text-primary']})`,
+    '--color-accent-surface': colors['accent-color'],
+    '--color-link': colors['link-color'],
+    '--color-highlight': colors['highlight-color'],
+    '--color-selection': colors['selection-color'],
+    '--color-era-label': colors['era-label'],
+    '--font-sans': font?.family
+      ? `"${font.family}", system-ui, -apple-system, BlinkMacSystemFont, sans-serif`
+      : "'Lexend', system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+    '--font-serif': font?.serifFamily ? `"${font.serifFamily}", serif` : "'Spectral', 'Georgia', serif",
+  }
+}
+
 export function applyThemeToDocument(theme) {
   if (typeof document === 'undefined') return
 
   const root = document.documentElement
-  const { colors } = theme
   const themeFontLinkId = 'timelines-theme-font'
   const existingThemeFontLink = document.getElementById(themeFontLinkId)
-  const fallbackSans = "'Lexend', system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
 
-  root.style.setProperty('--color-bg', colors['app-bg'])
-  root.style.setProperty('--color-bg-alt', colors['light-bg'])
-  root.style.setProperty('--color-surface', colors.surface)
-  root.style.setProperty('--color-card', colors['inset-bg'])
-  root.style.setProperty('--color-border', colors['border-color'])
-  root.style.setProperty('--color-ui-muted', colors['ui-muted'])
-  root.style.setProperty('--color-surface-active', colors['surface-active'])
-
-  root.style.setProperty('--color-text', colors['text-primary'])
-  root.style.setProperty('--color-text-muted', colors['text-muted'])
-  root.style.setProperty('--color-text-subtle', colors['text-subtle'])
-
-  root.style.setProperty('--color-accent', colors['link-color'])
-  root.style.setProperty(
-    '--color-accent-hover',
-    `color-mix(in srgb, ${colors['link-color']} 88%, ${colors['text-primary']})`
-  )
-  root.style.setProperty('--color-accent-surface', colors['accent-color'])
-  root.style.setProperty('--color-link', colors['link-color'])
-  root.style.setProperty('--color-highlight', colors['highlight-color'])
-  root.style.setProperty('--color-selection', colors['selection-color'])
-  root.style.setProperty('--color-era-label', colors['era-label'])
+  Object.entries(themeVariables(theme)).forEach(([name, value]) => root.style.setProperty(name, value))
   root.setAttribute('data-theme-type', theme.type || 'light')
-
-  if (theme?.font?.family) {
-    root.style.setProperty('--font-sans', `"${theme.font.family}", system-ui, -apple-system, BlinkMacSystemFont, sans-serif`)
-  } else {
-    root.style.setProperty('--font-sans', fallbackSans)
-  }
-
-  const fallbackSerif = "'Spectral', 'Georgia', serif"
-  if (theme?.font?.serifFamily) {
-    root.style.setProperty('--font-serif', `"${theme.font.serifFamily}", serif`)
-  } else {
-    root.style.setProperty('--font-serif', fallbackSerif)
-  }
 
   if (theme?.font?.cssUrl) {
     if (existingThemeFontLink instanceof HTMLLinkElement) {

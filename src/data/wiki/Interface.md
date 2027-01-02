@@ -1,6 +1,22 @@
 # Interface
 
-Once you've created or opened a timeline, you'll see the main editor. It's divided into three panels around a central canvas. The left and right panels can be collapsed using the icons in the top bar.
+Once you've created or opened a timeline, you'll see the main editor. The canvas is in the middle, with the sidebar on the left, the right panel on the right, and the top bar above them.
+
+![Demo: the editor, with the top bar, the sidebar on the left, the canvas in the middle, and the right panel](/wiki/demo/editor)
+
+## Top Bar
+
+The top bar shows the timeline's name on the left.
+
+**View switcher** - Moves between the Timeline, [[Map-View|Map]], Spreadsheet, and Calendar views. It appears once a timeline has more than one view turned on. Alt+1 to Alt+4 switch views from the keyboard. To make the switcher bigger, turn on **Large View Switcher** in app settings under **General**. See [[Views]].
+
+**Panel buttons** - Show or hide the sidebar and the right panel.
+
+**Lock** - Keeps the right panel the way it is. Lock it while it's open and it stays open when nothing is selected, still showing the last thing you selected. Lock it while it's closed and it stays closed when you select something. Click the lock again to go back to normal.
+
+**Back** - Appears after you follow a link to another timeline or element, and returns you to where you were.
+
+The Spreadsheet view has no side panels, so the panel buttons and lock are hidden there.
 
 ## Sidebar
 
@@ -27,8 +43,6 @@ Right-click an event or span to convert it into the other type.
 Click a group's outline or title to select it, or the arrow next to its title to collapse it. See [[Organization]].
 
 The button bar in the top-right corner contains zoom in/out buttons, a filter menu, and a settings shortcut.
-
-When a timeline has more than one view turned on, the view switcher in the top bar moves between the Timeline, [[Map-View|Map]], Spreadsheet, and Calendar views. Alt+1 to Alt+4 switch views from the keyboard. To make the switcher bigger, turn on **Large View Switcher** in app settings under **General**. See [[Views]].
 
 At the bottom of the canvas is a scrollbar that lets you jump to any point in the timeline. It also has a play button that animates through the timeline from start to end.
 
