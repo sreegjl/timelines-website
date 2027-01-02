@@ -87,6 +87,7 @@ const descriptions = {
   'Git-Sync': 'Connect your library to a Git repo for cross-device sync, version history, and shareable viewer links. Experimental, and your data goes only to your repo.',
   Themes: 'Set an app theme and per-timeline themes in Timelines Studio, or install and build custom .json themes with your own colors and Google Fonts.',
   Exporting: 'Export a timeline as a PNG, video, JSON, or packaged .timeline file that bundles images and notes for sharing or opening in the web viewer.',
+  Translations: 'Help translate Timelines Studio. Improve an existing language or start a new one, try your files in the installed app, and share them on GitHub.',
 }
 
 // The Clipboard API is unavailable outside secure contexts and can be denied
@@ -185,6 +186,7 @@ const sidebar = [
   'Git-Sync',
   'Themes',
   'Exporting',
+  'Translations',
 ]
 
 function Wiki() {

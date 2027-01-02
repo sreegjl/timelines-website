@@ -54,4 +54,4 @@ The bottom bar has Previous / Next buttons to step through elements, and a Delet
 
 The interface language can be changed in app settings under **General**. Timelines is available in English, Brazilian Portuguese, Dutch, and French. Date and time formats are set per timeline and aren't affected by the language.
 
-Translation fixes don't wait for a new release. The app downloads them once a day at startup, and **Check for Updates** next to **Translations** in the same settings section fetches them right away. To help translate Timelines, see the [translation guide](https://github.com/sreegjl/timelines/blob/main/CONTRIBUTING-i18n.md).
+To fix a translation or add a language, see [[Translations]].
